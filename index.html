@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>InstaKey - Digital Product Store</title>
+          <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+          <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+
+  <!-- 1. Announcement Bar -->
+
+  <div class="announce" id="announce">
+    Limited Time Offer: <strong>15%–70% Off</strong> storewide &mdash;
+    <a href="shop.html">Shop Now &rarr;</a>
+  </div>
+
+  <!-- 2. Main Header -->
+  <header id="header-section">
+    <a href="./index.html" class="header-logo">INSTA <span>KEY</span></a>
+
+    <div class="header-search-bar">
+      
+      <input type="text" placeholder="Search game keys, softwares, gift cards..." />
+      <button class="search-btn">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+             viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="header-action">
+      <a href="./cart.html" class="cart-btn">
+        <svg width="23" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg> 
+        <span class="cart-badge">0</span>
+      </a>
+      <a href="./login.html" class="login-btn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        Login
+      </a> 
+    </div>
+  </header>
+
+  <!-- 3. Navigation -->
+  <nav>
+      <a href="#header-section" class="active">Home</a>
+      <a href="#category-section">Categories</a>
+      <a href="#featured-products-section">Features Products</a>
+      <a href="#past-purchase-section">Past Purchases</a>
+      <a href="#footer">About Us</a>
+  </nav>
+
+
+ <!-- 4. Hero -->
+ <section class="hero-section">
+    <div class="hero">
+      <img src="./images/noMansSky11.png" alt="noMansSky">
+      <div class="hero-btns">
+        <a href="./shop.html?category=GameKeys" class="btn-primary">Shop Now</a>
+        <a href="./shop.html?" class="btn-secondary">Learn More &rarr;</a>
+      </div>
+    </div>
+ </section>
+
+ <!-- 5. Categories -->
+  <section id="category-section">
+
+    <div class="section-header"">
+      <h2 class="section-title">Shop by Category</h2>
+      <a href="./shop.html" class="see-all">See All &rarr;</a>
+    </div>
+    
+    <div class="categories-container">
+
+      <a href="./shop.html?category=GameKeys" class="category-card">
+        <div class="category-img-wrap">
+          <img src="./images/Cyberpunk_2077_box_art.jpg" alt="game-key">
+        </div>
+        <h3 class="category-name">Game Keys</h3>
+        <p class="category-count">67 items</p>
+        <span class="category-save">SAVE UP TO 20%</span>
+      </a>
+
+      <a href="./shop.html?category=GamePoints" class="category-card">
+        <div class="category-img-wrap">
+          <img src="./images/fc1050.jpg" alt="fc1050">
+        </div>
+        <h3 class="category-name">Game Points</h3>
+        <p class="category-count">52 items</p>
+        <span class="category-save">SAVE UP TO 15%</span>
+      </a>
+
+      <a href="./shop.html?category=GiftCards" class="category-card">
+        <div class="category-img-wrap">
+          <img src="./images/playstation--store.jpg" alt="playstation--store">
+        </div>
+        <h3 class="category-name">Gift Cards</h3>
+        <p class="category-count">88 items</p>
+        <span class="category-save">SAVE UP TO 30%</span>
+      </a>
+
+      <a href="./shop.html?category=SoftwareLicenses" class="category-card">
+        <div class="category-img-wrap">
+          <img src="./images/adobe-cloud.jpg" alt="adobe-cloud">
+        </div>
+        <h3 class="category-name">Software Licenses</h3>
+        <p class="category-count">71 items</p>
+        <span class="category-save">SAVE UP TO 70%</span>
+      </a>
+
+      <a href="./shop.html?category=Subscription" class="category-card">
+        <div class="category-img-wrap">
+          <img src="./images/SPOTIFY.png" alt="Spotify">
+        </div>
+        <h3 class="category-name">Subscriptions</h3>
+        <p class="category-count">42 items</p>
+        <span class="category-save">SAVE UP TO 15%</span>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- 
+    6. Products 
+  -->
+
+  <section id="featured-products-section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <a href="./shop.html" class="see-all">See All &rarr;</a>
+    </div>
+
+    <div class="filter-tabs">
+      <input type="radio" name="filter" id="all" class="filter-radio" checked>
+      <label for="all" class="filter-tab">All</label>
+
+      <input type="radio" name="filter" id="game-keys" class="filter-radio">
+      <label for="game-keys" class="filter-tab">Game Keys</label>
+
+      <input type="radio" name="filter" id="game-points" class="filter-radio">
+      <label for="game-points" class="filter-tab">Game Points</label>
+
+      <input type="radio" name="filter" id="gift-card" class="filter-radio">
+      <label for="gift-card" class="filter-tab">Gift Cards</label>
+
+      <input type="radio" name="filter" id="software" class="filter-radio">
+      <label for="software" class="filter-tab">Software Licenses</label>
+
+      <input type="radio" name="filter" id="subscription" class="filter-radio">
+      <label for="subscription" class="filter-tab">Subscription</label>
+    </div>
+
+    <div class="products-container">
+
+      <div class="product-card 1"> <!-- product 1 -->
+        <div class="product-img"> 
+          <span class="product-badge badge-trend">trending</span>
+          <img src="./images/blackops7.jpeg" alt="spiderman2">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC</span>
+          <h3 class="product-name">Call of Duty: Black Ops 7</h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price">69.99$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 2"> <!-- product 2 -->
+        <div class="product-img">
+          <span class="product-badge badge-trend">trending</span>
+          <img src="./images/steam50.jpg" alt="steam50">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC</span>
+          <h3 class="product-name">Steam 50$ Card</h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price">50.00$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 3"> <!-- product 3 -->
+        <div class="product-img">
+          <span class="product-badge badge-trend">trending</span>
+          <img src="./images/forza.jpg" alt="fc1050">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC</span>
+          <h3 class="product-name">Forza Horizon 5</h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price">60.00$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 4"> <!-- product 4 -->
+        <div class="product-img">
+          <span class="product-badge badge-trend">trending</span>
+          <img src="./images/residentreqq.jpg" alt="residentevil">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC</span>
+          <h3 class="product-name">Resident Evil requiem</h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price">63.00$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 5"> <!-- product 5 -->
+        <div class="product-img">
+          <span class="product-badge badge-sale">sale</span>
+          <img src="./images/wind11.jpg" alt="windows11">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC</span>
+          <h3 class="product-name">Microsoft Windows 11</h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price-old">150.00$</span>
+              <span class="product-price">89.99$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 6"> <!-- product 6 -->
+        <div class="product-img">
+          <span class="product-badge badge-sale">sale</span>
+          <img src="./images/minecraftjavanbedrock.jpg" alt="minecraft">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">pc</span>
+          <h3 class="product-name">Minecraft: Java & Bedrock Edition</h3>
+          <div class="product-footer"> 
+            <div class="price-wrap">
+              <span class="product-price-old">25.00$</span>
+              <span class="product-price">19.99$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 7"> <!-- product 7 -->
+        <div class="product-img">
+          <span class="product-badge badge-limit">limited</span>
+          <img src="./images/xboxgamepass.jpg" alt="xboxgamepass">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC | XBOX</span>
+          <h3 class="product-name">Xbox Game Pass </h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price">13.00$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card 8"> <!-- product 8 -->
+        <div class="product-img">
+          <span class="product-badge badge-limit">limited</span>
+          <img src="./images/discordnitronew.jpg" alt="">
+        </div>
+        <div class="product-info">
+          <span class="product-platform">PC | XBOX | PLAYSTATION</span>
+          <h3 class="product-name">Discord Nitro (6 Months)</h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price">80.00$</span>
+            </div>
+            <div class="btns-container">
+              <a href="" class="add-btn">+</a>
+              <a href="" class="wishlist-btn">❤</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </section>
+
+  <!-- Login / SignUp -->
+  <section id="past-purchase-section">
+
+    <div class="section-header">
+      <h2 class="section-title"> Past Purchases</h2>
+      <a href="" class="see-all">View History &rarr;</a>
+    </div>
+
+    <div class="past-purchase-container">
+      <div class="past-purchase-icon"> <svg fill="#CBA135" width="100px" height="100px" viewBox="0 0 36 36" version="1.1"  preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>lock-line</title>
+    <path class="clr-i-outline clr-i-outline-path-1" d="M18.09,20.59A2.41,2.41,0,0,0,17,25.14V28h2V25.23a2.41,2.41,0,0,0-.91-4.64Z"></path><path class="clr-i-outline clr-i-outline-path-2" d="M26,15V10.72a8.2,8.2,0,0,0-8-8.36,8.2,8.2,0,0,0-8,8.36V15H7V32a2,2,0,0,0,2,2H27a2,2,0,0,0,2-2V15ZM12,10.72a6.2,6.2,0,0,1,6-6.36,6.2,6.2,0,0,1,6,6.36V15H12ZM9,32V17H27V32Z"></path>
+    <rect x="0" y="0" width="36" height="36" fill-opacity="0"/>
+</svg></div>
+      <h3>Sign in to see your purchase history</h3>
+      <p>Track your orders, re-download digital products, and quickly reorder your favorites.</p>
+      <div class="past-purchase-btns">
+        <a href="login.html" class="past-login-btn">Login</a>
+        <a href="signUp.html" class="past-signup-btn">Create Account</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+
+    <div class="footer-grid">
+
+      <div>
+        <a href="#announce" class="footer-logo">Insta <span>Key</span></a>
+        <p>Your ultimate gaming destination. Points, cards, Subscriptions — all in one Place.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="">All</a></li>
+          <li><a href="">Gift Cards</a></li>
+          <li><a href="">Game Keys </a></li>
+          <li><a href="">Software Licenses</a></li>
+          <li><a href="">Game Points</a></li>
+          <li><a href="">Subscription</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="">FAQ</a> </li>
+          <li><a href="">Shipping</a></li>
+          <li><a href="">Returns</a></li>
+          <li><a href="">Contact</a></li>
+          <li><a href="">Direct chat</a></li>
+          <li><a href="">Track Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="">About</a></li>
+          <li><a href="">Blog</a></li>
+          <li><a href="">Privacy</a></li>
+          <li><a href="">Terms</a></li>
+          <li><a href="">Career</a></li>
+          <li><a href="">Affiliate Program</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 InstaKey. All rights reserved. ZAYR</p>
+      <div class="footer-socials">
+        <a href="" aria-label="X (Twitter)" >&#120143</a>
+        <a href="" aria-label="Instagram" >ig</a>
+      </div>
+    </div>
+
+  </footer>
+    
+</body>
+</html>
