@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaKey Admin Manage Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    .admin-topbar{
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      padding: 1rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .admin-brand{
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .admin-brand span{
+      color: var(--gold);
+    }
+
+    .admin-topbar-right{
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    #admin-name{
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+    }
+
+    .logout-btn{
+      background: var(--text);
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover{
+      background: var(--blue);
+    }
+
+    .admin-page{
+      padding: 2rem 5rem 3rem;
+    }
+
+    .admin-page-header{
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-page-title{
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .admin-page-subtitle{
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .admin-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .admin-card{
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+
+    .admin-card-title{
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .admin-card-title::before{
+      content: '';
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .admin-form{
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .admin-row{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .admin-field label{
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    .admin-field input,
+    .admin-field select,
+    .admin-field textarea{
+      width: 100%;
+      padding: 0.85rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .admin-field textarea{
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .admin-field input:focus,
+    .admin-field select:focus,
+    .admin-field textarea:focus{
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(52,145,203,0.12);
+    }
+
+    .admin-main-btn{
+      background: var(--blue);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .admin-main-btn:hover{
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .admin-secondary-btn{
+      background: var(--text);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .admin-secondary-btn:hover{
+      background: var(--gold);
+      color: var(--text);
+    }
+
+    #found-product{
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .found-product-box{
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .delete-wrap{
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    #delete-btn{
+      background: var(--gold);
+      color: var(--text);
+      border: none;
+      padding: 0.9rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    #delete-btn:hover{
+      background: var(--gold-dark);
+      color: var(--white);
+    }
+
+    @media (max-width: 992px){
+      .admin-grid{
+        grid-template-columns: 1fr;
+      }
+
+      .admin-row{
+        grid-template-columns: 1fr;
+      }
+
+      .admin-topbar,
+      .admin-page{
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="admin-topbar">
+    <a href="./index.php" class="admin-brand">INSTA <span>KEY</span></a>
+
+    <div class="admin-topbar-right">
+      <div id="admin-name">Admin: Ahmed Ali</div>
+      <a href="admin-login.php" class="logout-btn">Logout</a>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Manage Products</h1>
+      <p class="admin-page-subtitle">Add, search, modify, and delete products from the admin dashboard.</p>
+    </div>
+
+    <div class="admin-grid">
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Add Product</h2>
+
+        <form id="add-product-form" class="admin-form" method="POST" enctype="multipart/form-data">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="add-name">Product Name</label>
+              <input type="text" id="add-name" name="name" placeholder="Enter product name">
+            </div>
+
+            <div class="admin-field">
+              <label for="add-category">Category</label>
+              <select id="add-category" name="category">
+                <option value="">Select category</option>
+                <option value="Gift Card">Gift Card</option>
+                <option value="Game Key">Game Key</option>
+                <option value="Software Key">Software Key</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="add-price">Price</label>
+              <input type="number" id="add-price" name="price" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="admin-field">
+              <label for="add-stock">Stock</label>
+              <input type="number" id="add-stock" name="stock" placeholder="0">
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="product-image">Upload Image</label>
+            <input type="file" id="product-image" name="image">
+          </div>
+
+          <button type="submit" class="admin-main-btn">Add Product</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Search Product</h2>
+
+        <form class="admin-form" method="POST">
+          <div class="admin-field">
+            <label for="search-product">Search by Product Name</label>
+            <input type="text" id="search-product" name="search" placeholder="Search for a product">
+          </div>
+
+          <button type="submit" class="admin-secondary-btn">Search Product</button>
+        </form>
+
+        <div style="margin-top: 1rem;">
+          <label style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.45rem; color:var(--text);">Found Product</label>
+          <div id="found-product">
+            <div class="found-product-box">
+              <strong>Sample Product:</strong>
+              <span>Name: Steam Wallet Card 50$</span>
+              <span>Category: Gift Card</span>
+              <span>Price: 50.00$</span>
+              <span>Stock: 18</span>
+              <span>Image: steam-50.jpg</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Modify Product</h2>
+
+        <form id="modify-form" class="admin-form" method="POST" enctype="multipart/form-data">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="modify-name">Product Name</label>
+              <input type="text" id="modify-name" name="name" value="Steam Wallet Card 50$">
+            </div>
+
+            <div class="admin-field">
+              <label for="modify-category">Category</label>
+              <select id="modify-category" name="category">
+                <option value="Gift Card" selected>Gift Card</option>
+                <option value="Game Key">Game Key</option>
+                <option value="Software Key">Software Key</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="modify-price">Price</label>
+              <input type="number" id="modify-price" name="price" step="0.01" value="50.00">
+            </div>
+
+            <div class="admin-field">
+              <label for="modify-stock">Stock</label>
+              <input type="number" id="modify-stock" name="stock" value="18">
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="modify-image">Upload New Image</label>
+            <input type="file" id="modify-image" name="image">
+          </div>
+
+          <button type="submit" class="admin-main-btn">Update Product</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Delete Product</h2>
+
+        <p style="color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1rem;">
+          Delete the currently found product from the catalog. In MS2 this button is static only.
+        </p>
+
+        <div class="delete-wrap">
+          <button id="delete-btn" data-product-id="1">Delete Product</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>
