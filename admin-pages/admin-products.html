@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaKey Admin Manage Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body>
+
+  <header class="admin-topbar">
+    <a href="../customer-pages/index.html" class="admin-brand">INSTA <span>KEY</span></a>
+
+    <div class="admin-topbar-right">
+      <div id="admin-name">Admin: Ahmed Ali</div>
+      <a href="./admin-login.html" class="logout-btn">Logout</a>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Manage Products</h1>
+      <p class="admin-page-subtitle">Add, search, modify, and delete products from the admin dashboard.</p>
+    </div>
+
+    <div class="admin-grid">
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Add Product</h2>
+
+        <form id="add-product-form" class="admin-form" method="POST" action="./admin-products.html" enctype="multipart/form-data">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="add-name">Product Name</label>
+              <input type="text" id="add-name" name="name" placeholder="Enter product name">
+            </div>
+
+            <div class="admin-field">
+              <label for="add-category">Category</label>
+              <select id="add-category" name="category">
+                <option value="">Select category</option>
+                <option value="Gift Card">Gift Card</option>
+                <option value="Game Key">Game Key</option>
+                <option value="Software Key">Software Key</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="add-price">Price</label>
+              <input type="number" id="add-price" name="price" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="admin-field">
+              <label for="add-stock">Stock</label>
+              <input type="number" id="add-stock" name="stock" placeholder="0">
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="product-image">Upload Image</label>
+            <input type="file" id="product-image" name="image">
+          </div>
+
+          <button type="submit" class="admin-main-btn">Add Product</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Search Product</h2>
+
+        <form class="admin-form" method="GET" action="./admin-products.html">
+          <div class="admin-field">
+            <label for="search-product">Search by Product Name</label>
+            <input type="text" id="search-product" name="search" placeholder="Search for a product">
+          </div>
+
+          <button type="submit" class="admin-secondary-btn">Search Product</button>
+        </form>
+
+        <div class="found-product-wrap">
+          <label class="found-product-label">Found Product</label>
+          <div id="found-product">
+            <div class="found-product-box">
+              <strong>Sample Product:</strong>
+              <span>Name: Steam Wallet Card 50$</span>
+              <span>Category: Gift Card</span>
+              <span>Price: 50.00$</span>
+              <span>Stock: 18</span>
+              <span>Image: steam-50.jpg</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Modify Product</h2>
+
+        <form id="modify-form" class="admin-form" method="POST" action="./admin-products.html" enctype="multipart/form-data">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="modify-name">Product Name</label>
+              <input type="text" id="modify-name" name="name" value="Steam Wallet Card 50$">
+            </div>
+
+            <div class="admin-field">
+              <label for="modify-category">Category</label>
+              <select id="modify-category" name="category">
+                <option value="Gift Card" selected>Gift Card</option>
+                <option value="Game Key">Game Key</option>
+                <option value="Software Key">Software Key</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-row">
+            <div class="admin-field">
+              <label for="modify-price">Price</label>
+              <input type="number" id="modify-price" name="price" step="0.01" value="50.00">
+            </div>
+
+            <div class="admin-field">
+              <label for="modify-stock">Stock</label>
+              <input type="number" id="modify-stock" name="stock" value="18">
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="modify-image">Upload New Image</label>
+            <input type="file" id="modify-image" name="image">
+          </div>
+
+          <button type="submit" class="admin-main-btn">Update Product</button>
+        </form>
+      </section>
+
+      <section class="admin-card">
+        <h2 class="admin-card-title">Delete Product</h2>
+
+        <p class="delete-note">
+          Delete the currently found product from the catalog. In MS2 this button is static only.
+        </p>
+
+        <div class="delete-wrap">
+          <button id="delete-btn" data-product-id="1">Delete Product</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>
+
+
+
