@@ -1,24 +1,24 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Detail — InstaKey</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/style.css">
-  <link rel="stylesheet" href="./product.css">
+  <link rel="stylesheet" href="./styles/style.css">
+  <link rel="stylesheet" href="./styles/product.css">
 </head>
 <body>
 
   <!-- Announcement Bar -->
   <div class="announce" id="announce">
     Limited Time Offer: <strong>15%–70% Off</strong> storewide &mdash;
-    <a href="../index.html">Shop Now &rarr;</a>
+    <a href="./index.html">Shop Now &rarr;</a>
   </div>
 
-  <!-- SHARED NAVBAR: move to navbar.php in MS3 -->
+  <!-- SHARED NAVBAR: move to navbar.html in MS3 -->
   <header id="header-section">
-    <a href="../index.html" class="header-logo">INSTA <span>KEY</span></a>
+    <a href="./index.html" class="header-logo">INSTA <span>KEY</span></a>
 
     <div class="header-search-bar">
       <form method="GET" action="./search.html">
@@ -33,7 +33,7 @@
     </div>
 
     <div class="header-action">
-      <a href="./cart.html" class="cart-btn">
+      <a href="./Checkout.html" class="cart-btn">
         <svg width="23" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M6.29977 5H21L19 12H7.37671M20 16H8L6 3H3M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM20 20C20 20.5523 19.5523 21 19 21C18.4477 21 18 20.5523 18 20C18 19.4477 18.4477 19 19 19C19.5523 19 20 19.4477 20 20Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
         <span class="cart-badge" id="cart-count">0</span>
       </a>
@@ -49,16 +49,16 @@
 
   <!-- Navigation -->
   <nav>
-    <a href="../index.html">Home</a>
+    <a href="./index.html">Home</a>
     <a href="./contact.html">Contact Us</a>
-    <a href="../admin-panel/admin-login.html">Admin</a>
+    <a href="./admin-login.html">Admin</a>
   </nav>
 
   <!-- Breadcrumb -->
   <div class="breadcrumb">
-    <a href="../index.html">Home</a>
+    <a href="./index.html">Home</a>
     <span>&rsaquo;</span>
-    <a href="../index.html#category-section">Game Keys</a>
+    <a href="./index.html#category-section">Game Keys</a>
     <span>&rsaquo;</span>
     Call of Duty: Black Ops 7
   </div>
@@ -69,7 +69,7 @@
 
       <!-- Left: Product Image -->
       <div class="product-detail-img-wrap">
-        <img src="../images/blackops7.jpeg" alt="Call of Duty: Black Ops 7">
+        <img src="./images/blackops7.jpeg" alt="Call of Duty: Black Ops 7">
       </div>
 
       <!-- Right: Product Info -->
@@ -106,7 +106,7 @@
         <hr class="product-detail-divider">
 
         <!-- Add to Cart Form -->
-        <form id="add-to-cart-form" method="POST" action="add-to-cart.php">
+        <form id="add-to-cart-form" method="GET" action="./Checkout.html">
           <input type="hidden" name="product_id" value="1">
 
           <p class="qty-label">Quantity</p>
@@ -155,36 +155,36 @@
       <div class="footer-col">
         <h4>Shop</h4>
         <ul>
-          <li><a href="../index.html">All</a></li>
-          <li><a href="../index.html?category=GiftCards">Gift Cards</a></li>
-          <li><a href="../index.html?category=GameKeys">Game Keys</a></li>
-          <li><a href="../index.html?category=SoftwareLicenses">Software Licenses</a></li>
-          <li><a href="../index.html?category=GamePoints">Game Points</a></li>
-          <li><a href="../index.html?category=Subscription">Subscription</a></li>
+          <li><a href="./index.html">All</a></li>
+          <li><a href="./index.html?category=GiftCards">Gift Cards</a></li>
+          <li><a href="./index.html?category=GameKeys">Game Keys</a></li>
+          <li><a href="./index.html?category=SoftwareLicenses">Software Licenses</a></li>
+          <li><a href="./index.html?category=GamePoints">Game Points</a></li>
+          <li><a href="./index.html?category=Subscription">Subscription</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Support</h4>
         <ul>
-          <li><a href="">FAQ</a></li>
-          <li><a href="">Shipping</a></li>
-          <li><a href="">Returns</a></li>
+          <li><a href="./contact.html#contact-section">FAQ</a></li>
+          <li><a href="./contact.html#contact-section">Shipping</a></li>
+          <li><a href="./contact.html#contact-section">Returns</a></li>
           <li><a href="./contact.html">Contact</a></li>
-          <li><a href="">Direct chat</a></li>
-          <li><a href="">Track Order</a></li>
+          <li><a href="./contact.html#contact-section">Direct chat</a></li>
+          <li><a href="./contact.html#contact-section">Track Order</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="">About</a></li>
-          <li><a href="">Blog</a></li>
-          <li><a href="">Privacy</a></li>
-          <li><a href="">Terms</a></li>
-          <li><a href="">Career</a></li>
-          <li><a href="../admin-panel/admin-login.html">Admin Login</a></li>
+          <li><a href="./index.html#footer">About</a></li>
+          <li><a href="./index.html#footer">Blog</a></li>
+          <li><a href="./index.html#footer">Privacy</a></li>
+          <li><a href="./index.html#footer">Terms</a></li>
+          <li><a href="./contact.html#contact-section">Career</a></li>
+          <li><a href="./admin-login.html">Admin Login</a></li>
         </ul>
       </div>
 
@@ -193,8 +193,8 @@
     <div class="footer-bottom">
       <p>&copy; 2026 InstaKey. All rights reserved. ZAYR</p>
       <div class="footer-socials">
-        <a href="" aria-label="X (Twitter)">&#120143;</a>
-        <a href="" aria-label="Instagram">ig</a>
+        <a href="https://x.com" aria-label="X (Twitter)">&#120143;</a>
+        <a href="https://instagram.com" aria-label="Instagram">ig</a>
       </div>
     </div>
 
@@ -202,3 +202,6 @@
 
 </body>
 </html>
+
+
+

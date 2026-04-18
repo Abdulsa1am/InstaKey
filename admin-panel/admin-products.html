@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InstaKey Admin Manage Products</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="./styles/style.css">
   <style>
     .admin-topbar{
       background: var(--white);
@@ -257,11 +257,11 @@
 <body>
 
   <header class="admin-topbar">
-    <a href="./index.php" class="admin-brand">INSTA <span>KEY</span></a>
+    <a href="./index.html" class="admin-brand">INSTA <span>KEY</span></a>
 
     <div class="admin-topbar-right">
       <div id="admin-name">Admin: Ahmed Ali</div>
-      <a href="admin-login.php" class="logout-btn">Logout</a>
+      <a href="./admin-login.html" class="logout-btn">Logout</a>
     </div>
   </header>
 
@@ -276,7 +276,7 @@
       <section class="admin-card">
         <h2 class="admin-card-title">Add Product</h2>
 
-        <form id="add-product-form" class="admin-form" method="POST" enctype="multipart/form-data">
+        <form id="add-product-form" class="admin-form" method="POST" action="./admin-products.html" enctype="multipart/form-data">
           <div class="admin-row">
             <div class="admin-field">
               <label for="add-name">Product Name</label>
@@ -318,7 +318,7 @@
       <section class="admin-card">
         <h2 class="admin-card-title">Search Product</h2>
 
-        <form class="admin-form" method="POST">
+        <form class="admin-form" method="GET" action="./admin-products.html">
           <div class="admin-field">
             <label for="search-product">Search by Product Name</label>
             <input type="text" id="search-product" name="search" placeholder="Search for a product">
@@ -345,7 +345,7 @@
       <section class="admin-card">
         <h2 class="admin-card-title">Modify Product</h2>
 
-        <form id="modify-form" class="admin-form" method="POST" enctype="multipart/form-data">
+        <form id="modify-form" class="admin-form" method="POST" action="./admin-products.html" enctype="multipart/form-data">
           <div class="admin-row">
             <div class="admin-field">
               <label for="modify-name">Product Name</label>
@@ -400,3 +400,5 @@
 
 </body>
 </html>
+
+

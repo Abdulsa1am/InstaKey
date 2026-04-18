@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>InstaKey Admin Login</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="./styles/style.css">
   <style>
     .admin-login-page{
       min-height: 100vh;
@@ -128,10 +128,10 @@
 
   <main class="admin-login-page">
     <div class="admin-login-card">
-      <a href="./index.php" class="admin-login-logo">INSTA <span>KEY</span></a>
+      <a href="./index.html" class="admin-login-logo">INSTA <span>KEY</span></a>
       <p class="admin-login-subtitle">Administrator Access Portal</p>
 
-      <form id="login-form" class="admin-login-form" method="POST" action="admin-auth.php">
+      <form id="login-form" class="admin-login-form" method="GET" action="./admin-products.html">
         <div class="admin-field">
           <label for="admin-id">Admin ID</label>
           <input type="text" id="admin-id" name="admin_id" placeholder="Enter admin ID" required>
@@ -148,10 +148,12 @@
       </form>
 
       <div class="admin-back-link">
-        <a href="./index.php">&larr; Back to Store</a>
+        <a href="./index.html">&larr; Back to Store</a>
       </div>
     </div>
   </main>
 
 </body>
 </html>
+
+
