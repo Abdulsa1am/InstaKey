@@ -5,6 +5,12 @@
   --blue: #3491CB;
   --blue-light: #5aafdf;
   --blue-dark: #1e6fa3;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --red-dark: #dc2626;
+  --green: #22c55e;
+  --green-light: #dcfce7;
+  --green-dark: #16a34a;
   --white: #ffffff;
   --bg: #f4f6f9;
   --bg2: #eaecf1;
@@ -109,6 +115,13 @@ section{
   .header-search-bar:focus-within{ 
     border-color: var(--blue); 
     box-shadow: 0 0 0 3px rgba(52,145,203,0.1); 
+  }
+
+  .header-search-bar .search-form{
+   display: flex;
+   align-items: center;
+   gap: 0.6rem;
+   width: 100%;
   }
 
   .header-search-bar input{
@@ -235,6 +248,33 @@ nav a {
 nav a:hover, nav a.active{
   color: var(--text);
   border-bottom-color: var(--gold);
+}
+
+
+/*  ---- Breadcrumb ----  */
+
+.breadcrumb {
+  padding: 1rem 5rem 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: var(--blue);
+}
+
+.breadcrumb span {
+  color: var(--text);
+  font-weight: 500;
 }
 
 
