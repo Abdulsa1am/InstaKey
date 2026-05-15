@@ -1,3 +1,22 @@
+<?php
+require_once __DIR__ . "/../functions.php";
+
+// Student 6 - Search page
+// Get keyword from the header search bar
+
+$keyword = "";
+
+if (isset($_GET["q"])) {
+    $keyword = trim($_GET["q"]);
+}
+
+$products = [];
+
+if ($keyword !== "") {
+    $products = searchProducts($keyword);
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,65 +32,76 @@
 <body>
 
 <header>
-  <a href="./index.html" class="header-logo">INSTA <span>KEY</span></a>
+  <a href="./index.php" class="header-logo">INSTA <span>KEY</span></a>
 </header>
 
 <nav>
-  <a href="./index.html">Home</a>
-  <a href="./index.html#category-section">Categories</a>
-  <a href="./index.html#game-keys-products">Products</a>
-  <a href="./index.html#past-purchase-section">Past Purchases</a>
-  <a href="./index.html#footer">Footer</a>
+  <a href="./index.php">Home</a>
+  <a href="./index.php#category-section">Categories</a>
+  <a href="./index.php#game-keys-products">Products</a>
+  <a href="./index.php#past-purchase-section">Past Purchases</a>
+  <a href="./index.php#footer">Footer</a>
 </nav>
 
 <div class="search-box">
-  <input type="text" placeholder="Search game keys...">
+  <form method="GET" action="search.php">
+    <input 
+      type="text" 
+      name="q" 
+      placeholder="Search game keys..."
+      value="<?php echo htmlspecialchars($keyword); ?>"
+    >
+    <button type="submit">Search</button>
+  </form>
 </div>
 
 <div class="results">
-  <h2>Search Results</h2>
 
-  <div class="products">
+  <h2>
+    Search Results
+    <?php if ($keyword !== ""): ?>
+      for: <?php echo htmlspecialchars($keyword); ?>
+    <?php endif; ?>
+  </h2>
 
-    <a href="./product.html" class="card">
-      <img src="../images/Cyberpunk_2077_box_art.jpg" alt="Cyberpunk 2077">
-      <div class="card-body">
-        <h4>Cyberpunk 2077</h4>
-        <div class="price">$110</div>
-      </div>
-    </a>
+  <?php if ($keyword === ""): ?>
 
-    <a href="./product.html" class="card">
-      <img src="../images/steam50.jpg" alt="steam50">
-      <div class="card-body">
-        <h4>Steam $50 Card</h4>
-        <div class="price">$50</div>
-      </div>
-    </a>
+    <p>Please enter a keyword to search for products.</p>
 
-    <a href="./product.html" class="card">
-      <img src="../images/wind11.jpg" alt="Windows 11 pro">
-      <div class="card-body">
-        <h4>Windows 11 Pro</h4>
-        <div class="price">$89.99</div>
-      </div>
-    </a>
+  <?php elseif (empty($products)): ?>
 
-    <a href="./product.html" class="card">
-      <img src="../images/forza.jpg" alt="forza Horizon 5">
-      <div class="card-body">
-        <h4>Forza Horizon 5</h4>
-        <div class="price">$60</div>
-      </div>
-    </a>
+    <p>No products found.</p>
 
-  </div>
+  <?php else: ?>
+
+    <div class="products">
+
+      <?php foreach ($products as $product): ?>
+
+        <a href="./product.php?id=<?php echo $product['product_id']; ?>" class="card">
+
+          <img 
+            src="../images/<?php echo htmlspecialchars($product['image']); ?>" 
+            alt="<?php echo htmlspecialchars($product['name']); ?>"
+          >
+
+          <div class="card-body">
+            <h4><?php echo htmlspecialchars($product['name']); ?></h4>
+
+            <div class="price">
+              $<?php echo htmlspecialchars($product['price']); ?>
+            </div>
+          </div>
+
+        </a>
+
+      <?php endforeach; ?>
+
+    </div>
+
+  <?php endif; ?>
+
 </div>
 
 </body>
 </html>
-
-
-
-
-
