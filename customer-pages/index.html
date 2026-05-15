@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
           <meta charset="UTF-8">
@@ -50,8 +50,10 @@
   <!-- 3. Navigation -->
   <nav>
       <a href="./index.html" class="active">Home</a>
-      <a href="./contact.html">Contact Us</a>
-      <a href="../admin-panel/admin-login.html">Admin</a>
+      <a href="#category-section">Categories</a>
+      <a href="#game-keys-products">Products</a>
+      <a href="#past-purchase-section">Past Purchases</a>
+      <a href="#footer">Footer</a>
   </nav>
 
 
@@ -76,7 +78,7 @@
     
     <div class="categories-container">
 
-      <a href="./index.html?category=GameKeys" class="category-card">
+      <a href="#game-keys-products" class="category-card">
         <div class="category-img-wrap">
           <img src="../images/Cyberpunk_2077_box_art.jpg" alt="game-key">
         </div>
@@ -85,7 +87,7 @@
         <span class="category-save">SAVE UP TO 20%</span>
       </a>
 
-      <a href="./index.html?category=GamePoints" class="category-card">
+      <a href="#game-points-products" class="category-card">
         <div class="category-img-wrap">
           <img src="../images/fc1050.jpg" alt="fc1050">
         </div>
@@ -94,7 +96,7 @@
         <span class="category-save">SAVE UP TO 15%</span>
       </a>
 
-      <a href="./index.html?category=GiftCards" class="category-card">
+      <a href="#gift-cards-products" class="category-card">
         <div class="category-img-wrap">
           <img src="../images/playstation--store.jpg" alt="playstation--store">
         </div>
@@ -103,7 +105,7 @@
         <span class="category-save">SAVE UP TO 30%</span>
       </a>
 
-      <a href="./index.html?category=SoftwareLicenses" class="category-card">
+      <a href="#software-products" class="category-card">
         <div class="category-img-wrap">
           <img src="../images/adobe-cloud.jpg" alt="adobe-cloud">
         </div>
@@ -112,7 +114,7 @@
         <span class="category-save">SAVE UP TO 70%</span>
       </a>
 
-      <a href="./index.html?category=Subscription" class="category-card">
+      <a href="#subscriptions-products" class="category-card">
         <div class="category-img-wrap">
           <img src="../images/SPOTIFY.png" alt="Spotify">
         </div>
@@ -125,43 +127,24 @@
 
   </section>
 
-  <!-- 
-    6. Products 
-  -->
+  <!-- 6. Products by Category -->
+  <div class="products-block">
 
-  <section id="featured-products-section">
+  <!-- Game Keys -->
+  <section id="game-keys-products" class="category-products-section">
     <div class="section-header">
-      <h2 class="section-title">Featured Products</h2>
-      <a href="./index.html" class="see-all">See All &rarr;</a>
+      <h2 class="section-title">Game Keys</h2>
+      <a href="#category-section" class="see-all">&uarr; Back to Categories</a>
     </div>
-
-    <div class="filter-tabs">
-      <input type="radio" name="filter" id="all" class="filter-radio" checked>
-      <label for="all" class="filter-tab">All</label>
-
-      <input type="radio" name="filter" id="game-keys" class="filter-radio">
-      <label for="game-keys" class="filter-tab">Game Keys</label>
-
-      <input type="radio" name="filter" id="game-points" class="filter-radio">
-      <label for="game-points" class="filter-tab">Game Points</label>
-
-      <input type="radio" name="filter" id="gift-card" class="filter-radio">
-      <label for="gift-card" class="filter-tab">Gift Cards</label>
-
-      <input type="radio" name="filter" id="software" class="filter-radio">
-      <label for="software" class="filter-tab">Software Licenses</label>
-
-      <input type="radio" name="filter" id="subscription" class="filter-radio">
-      <label for="subscription" class="filter-tab">Subscription</label>
-    </div>
-
     <div class="products-container">
 
-      <div class="product-card 1"> <!-- product 1 -->
-        <div class="product-img"> 
-          <span class="product-badge badge-trend">trending</span>
-          <img src="../images/blackops7.jpeg" alt="spiderman2">
-        </div>
+      <div class="product-card"> <!-- Black Ops 7 -->
+        <a href="./product.html" class="product-img-link">
+          <div class="product-img">
+            <span class="product-badge badge-trend">trending</span>
+            <img src="../images/blackops7.jpeg" alt="Call of Duty: Black Ops 7">
+          </div>
+        </a>
         <div class="product-info">
           <span class="product-platform">PC</span>
           <h3 class="product-name">Call of Duty: Black Ops 7</h3>
@@ -171,37 +154,19 @@
             </div>
             <div class="btns-container">
               <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
+              <a href="./product.html" class="wishlist-btn">&#10084;</a>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="product-card 2"> <!-- product 2 -->
-        <div class="product-img">
-          <span class="product-badge badge-trend">trending</span>
-          <img src="../images/steam50.jpg" alt="steam50">
-        </div>
-        <div class="product-info">
-          <span class="product-platform">PC</span>
-          <h3 class="product-name">Steam 50$ Card</h3>
-          <div class="product-footer">
-            <div class="price-wrap">
-              <span class="product-price">50.00$</span>
-            </div>
-            <div class="btns-container">
-              <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
-            </div>
+      <div class="product-card"> <!-- Forza -->
+        <a href="./product.html" class="product-img-link">
+          <div class="product-img">
+            <span class="product-badge badge-trend">trending</span>
+            <img src="../images/forza.jpg" alt="Forza Horizon 5">
           </div>
-        </div>
-      </div>
-
-      <div class="product-card 3"> <!-- product 3 -->
-        <div class="product-img">
-          <span class="product-badge badge-trend">trending</span>
-          <img src="../images/forza.jpg" alt="fc1050">
-        </div>
+        </a>
         <div class="product-info">
           <span class="product-platform">PC</span>
           <h3 class="product-name">Forza Horizon 5</h3>
@@ -211,115 +176,197 @@
             </div>
             <div class="btns-container">
               <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
+              <a href="./product.html" class="wishlist-btn">&#10084;</a>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="product-card 4"> <!-- product 4 -->
-        <div class="product-img">
-          <span class="product-badge badge-trend">trending</span>
-          <img src="../images/residentreqq.jpg" alt="residentevil">
-        </div>
+      <div class="product-card"> <!-- Resident Evil -->
+        <a href="./product.html" class="product-img-link">
+          <div class="product-img">
+            <span class="product-badge badge-trend">trending</span>
+            <img src="../images/residentreqq.jpg" alt="Resident Evil Requiem">
+          </div>
+        </a>
         <div class="product-info">
           <span class="product-platform">PC</span>
-          <h3 class="product-name">Resident Evil requiem</h3>
+          <h3 class="product-name">Resident Evil Requiem</h3>
           <div class="product-footer">
             <div class="price-wrap">
               <span class="product-price">63.00$</span>
             </div>
             <div class="btns-container">
               <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
+              <a href="./product.html" class="wishlist-btn">&#10084;</a>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="product-card 5"> <!-- product 5 -->
-        <div class="product-img">
-          <span class="product-badge badge-sale">sale</span>
-          <img src="../images/wind11.jpg" alt="windows11">
-        </div>
+      <div class="product-card"> <!-- Minecraft -->
+        <a href="./product.html" class="product-img-link">
+          <div class="product-img">
+            <span class="product-badge badge-sale">sale</span>
+            <img src="../images/minecraftjavanbedrock.jpg" alt="Minecraft: Java & Bedrock Edition">
+          </div>
+        </a>
         <div class="product-info">
           <span class="product-platform">PC</span>
-          <h3 class="product-name">Microsoft Windows 11</h3>
+          <h3 class="product-name">Minecraft: Java &amp; Bedrock Edition</h3>
           <div class="product-footer">
-            <div class="price-wrap">
-              <span class="product-price-old">150.00$</span>
-              <span class="product-price">89.99$</span>
-            </div>
-            <div class="btns-container">
-              <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card 6"> <!-- product 6 -->
-        <div class="product-img">
-          <span class="product-badge badge-sale">sale</span>
-          <img src="../images/minecraftjavanbedrock.jpg" alt="minecraft">
-        </div>
-        <div class="product-info">
-          <span class="product-platform">pc</span>
-          <h3 class="product-name">Minecraft: Java & Bedrock Edition</h3>
-          <div class="product-footer"> 
             <div class="price-wrap">
               <span class="product-price-old">25.00$</span>
               <span class="product-price">19.99$</span>
             </div>
             <div class="btns-container">
               <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
+              <a href="./product.html" class="wishlist-btn">&#10084;</a>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="product-card 7"> <!-- product 7 -->
-        <div class="product-img">
-          <span class="product-badge badge-limit">limited</span>
-          <img src="../images/xboxgamepass.jpg" alt="xboxgamepass">
-        </div>
-        <div class="product-info">
-          <span class="product-platform">PC | XBOX</span>
-          <h3 class="product-name">Xbox Game Pass </h3>
-          <div class="product-footer">
-            <div class="price-wrap">
-              <span class="product-price">13.00$</span>
-            </div>
-            <div class="btns-container">
-              <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="product-card 8"> <!-- product 8 -->
-        <div class="product-img">
-          <span class="product-badge badge-limit">limited</span>
-          <img src="../images/discordnitronew.jpg" alt="">
-        </div>
-        <div class="product-info">
-          <span class="product-platform">PC | XBOX | PLAYSTATION</span>
-          <h3 class="product-name">Discord Nitro (6 Months)</h3>
-          <div class="product-footer">
-            <div class="price-wrap">
-              <span class="product-price">80.00$</span>
-            </div>
-            <div class="btns-container">
-              <a href="./product.html" class="add-btn">+</a>
-              <a href="./product.html" class="wishlist-btn">❤</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    </div>
   </section>
+
+  <!-- Gift Cards | Game Points | Software Licenses — combined 3-column row -->
+  <div class="combined-section-row">
+
+    <section id="gift-cards-products" class="category-mini-section">
+      <div class="section-header">
+        <h2 class="section-title">Gift Cards</h2>
+        <a href="#category-section" class="see-all">&uarr; Back</a>
+      </div>
+      <div class="products-container">
+
+        <div class="product-card"> <!-- Steam 50 -->
+          <a href="./product.html" class="product-img-link">
+            <div class="product-img">
+              <span class="product-badge badge-trend">trending</span>
+              <img src="../images/steam50.jpg" alt="Steam 50$ Card">
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-platform">PC</span>
+            <h3 class="product-name">Steam 50$ Card</h3>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="product-price">50.00$</span>
+              </div>
+              <div class="btns-container">
+                <a href="./product.html" class="add-btn">+</a>
+                <a href="./product.html" class="wishlist-btn">&#10084;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="game-points-products" class="category-mini-section">
+      <div class="section-header">
+        <h2 class="section-title">Game Points</h2>
+        <a href="#category-section" class="see-all">&uarr; Back</a>
+      </div>
+      <div class="products-container">
+
+        <div class="product-card"> <!-- FC 1050 -->
+          <a href="./product.html" class="product-img-link">
+            <div class="product-img">
+              <span class="product-badge badge-trend">trending</span>
+              <img src="../images/fc1050.jpg" alt="FC 1050 Points">
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-platform">PS5 | PC</span>
+            <h3 class="product-name">FC Points 1050</h3>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="product-price">9.99$</span>
+              </div>
+              <div class="btns-container">
+                <a href="./product.html" class="add-btn">+</a>
+                <a href="./product.html" class="wishlist-btn">&#10084;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="software-products" class="category-mini-section">
+      <div class="section-header">
+        <h2 class="section-title">Software Licenses</h2>
+        <a href="#category-section" class="see-all">&uarr; Back</a>
+      </div>
+      <div class="products-container">
+
+        <div class="product-card"> <!-- Windows 11 -->
+          <a href="./product.html" class="product-img-link">
+            <div class="product-img">
+              <span class="product-badge badge-sale">sale</span>
+              <img src="../images/wind11.jpg" alt="Microsoft Windows 11">
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-platform">PC</span>
+            <h3 class="product-name">Microsoft Windows 11</h3>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="product-price-old">150.00$</span>
+                <span class="product-price">89.99$</span>
+              </div>
+              <div class="btns-container">
+                <a href="./product.html" class="add-btn">+</a>
+                <a href="./product.html" class="wishlist-btn">&#10084;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="subscriptions-products" class="category-mini-section">
+      <div class="section-header">
+        <h2 class="section-title">Subscriptions</h2>
+        <a href="#category-section" class="see-all">&uarr; Back</a>
+      </div>
+      <div class="products-container">
+
+        <div class="product-card"> <!-- Xbox Game Pass -->
+          <a href="./product.html" class="product-img-link">
+            <div class="product-img">
+              <span class="product-badge badge-limit">limited</span>
+              <img src="../images/xboxgamepass.jpg" alt="Xbox Game Pass">
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-platform">PC | XBOX</span>
+            <h3 class="product-name">Xbox Game Pass</h3>
+            <div class="product-footer">
+              <div class="price-wrap">
+                <span class="product-price">13.00$</span>
+              </div>
+              <div class="btns-container">
+                <a href="./product.html" class="add-btn">+</a>
+                <a href="./product.html" class="wishlist-btn">&#10084;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /combined-section-row -->
+
+  </div><!-- /products-block -->
+
 
   <!-- Login / SignUp -->
   <section id="past-purchase-section">
