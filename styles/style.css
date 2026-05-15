@@ -861,3 +861,223 @@ footer p{
   border-color: var(--gold);
   color: var(--gold); 
 }
+
+
+/*  ---- Product Image Link (clickable image on cards) ----  */
+
+.product-img-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/*  ---- Products block (shared outer wrapper for alignment) ----  */
+
+.products-block {
+  background: var(--bg);
+  border-top: 2px solid var(--border);
+  padding: 0 5rem;
+}
+
+
+/*  ---- Per-Category Product Sections ----  */
+
+.category-products-section {
+  padding: 2.5rem 0;
+}
+
+.category-products-section:nth-child(even) {
+  background: var(--bg2);
+}
+
+.category-products-section:nth-child(odd) {
+  background: var(--bg);
+}
+
+
+/*  ---- Combined 3-column category row ----  */
+
+.combined-section-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  margin: 0 -5rem;    /* bleed to the block edges */
+  padding: 0 5rem;    /* re-apply so content stays aligned */
+  background: var(--bg2);
+}
+
+.category-mini-section {
+  padding: 2.5rem 0;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--border);
+}
+
+.category-mini-section:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+/* Inside mini sections, force 1-column so the single card fills the column */
+.category-mini-section .products-container {
+  grid-template-columns: 1fr;
+}
+
+
+
+/*  ---- Login Page ----  */
+
+.login-page {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  background: var(--bg);
+}
+
+.login-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 2.5rem 2.2rem;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+}
+
+.login-card-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.login-subtitle {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 0.5rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.login-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.login-field input {
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-field input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(52,145,203,0.1);
+}
+
+.login-forgot {
+  text-align: right;
+  margin-top: -0.4rem;
+}
+
+.login-forgot a {
+  font-size: 0.8rem;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.login-forgot a:hover {
+  text-decoration: underline;
+}
+
+.login-submit-btn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.4rem;
+}
+
+.login-submit-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.login-signup-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.login-signup-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-signup-link:hover {
+  text-decoration: underline;
+}
+
+/* Admin access link — subtle, bottom of login card */
+.admin-access-row {
+  text-align: center;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--border);
+}
+
+.admin-access-link {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+
+.admin-access-link:hover {
+  color: var(--text);
+}
