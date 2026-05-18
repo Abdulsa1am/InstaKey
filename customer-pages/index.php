@@ -1,3 +1,19 @@
+<?php
+require_once '../shared/functions.php';
+
+$pastPurchases = [];
+if (isset($_COOKIE['past_purchases'])) {
+    $pastIds = json_decode($_COOKIE['past_purchases'], true);
+    if (is_array($pastIds)) {
+        foreach ($pastIds as $pid) {
+            $prod = getProductById($pid);
+            if ($prod) {
+                $pastPurchases[] = $prod;
+            }
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -373,9 +389,14 @@
 
     <div class="section-header">
       <h2 class="section-title"> Past Purchases</h2>
-      <a href="./login.html" class="see-all">View History &rarr;</a>
+      <?php if (empty($pastPurchases)): ?>
+        <a href="./login.php" class="see-all">View History &rarr;</a>
+      <?php else: ?>
+        <a href="#past-purchase-section" class="see-all">Your History &rarr;</a>
+      <?php endif; ?>
     </div>
 
+    <?php if (empty($pastPurchases)): ?>
     <div class="past-purchase-container">
       <div class="past-purchase-icon"> <svg fill="#CBA135" width="100px" height="100px" viewBox="0 0 36 36" version="1.1"  preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <title>lock-line</title>
@@ -385,10 +406,36 @@
       <h3>Sign in to see your purchase history</h3>
       <p>Track your orders, re-download digital products, and quickly reorder your favorites.</p>
       <div class="past-purchase-btns">
-        <a href="./login.html" class="past-login-btn">Login</a>
-        <a href="./signUp.html" class="past-signup-btn">Create Account</a>
+        <a href="./login.php" class="past-login-btn">Login</a>
+        <a href="./signUp.php" class="past-signup-btn">Create Account</a>
       </div>
     </div>
+    <?php else: ?>
+    <div class="products-container" style="padding: 0 5%; gap: 20px; display: flex; flex-wrap: wrap;">
+      <?php foreach ($pastPurchases as $p): ?>
+      <div class="product-card" style="min-width: 200px;">
+        <a href="./product.php?id=<?= $p['product_id'] ?>" class="product-img-link">
+          <div class="product-img">
+            <img src="../images/<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>">
+          </div>
+        </a>
+        <div class="product-info">
+          <span class="product-platform"><?= htmlspecialchars($p['platform']) ?></span>
+          <h3 class="product-name"><?= htmlspecialchars($p['name']) ?></h3>
+          <div class="product-footer">
+            <div class="price-wrap">
+              <span class="product-price"><?= htmlspecialchars($p['price']) ?>$</span>
+            </div>
+            <div class="btns-container">
+              <a href="./product.php?id=<?= $p['product_id'] ?>" class="add-btn">+</a>
+              <a href="#" class="wishlist-btn">&#10084;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
 
   </section>
 
