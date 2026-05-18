@@ -1,8 +1,8 @@
 <?php
 
 
-session_start();
 require_once "../shared/functions.php";
+ensureSessionStarted();
 
 if (!isset($_SESSION["last_order"]) || empty($_SESSION["last_order"]["items"])) {
     header("Location: index.php");
@@ -14,14 +14,16 @@ $orderId = (int) $order["order_id"];
 $items   = $order["items"];
 $date    = $order["date"];
 
-$subtotal = 0.0;
+$subtotal = isset($order["total"]) ? (float) $order["total"] : 0.0;
 foreach ($items as $item) {
-    $subtotal += (float) $item["price"] * (int) $item["quantity"];
+    if (!isset($order["total"])) {
+        $subtotal += (float) $item["price"] * (int) $item["quantity"];
+    }
 }
 
 $cartCount = 0;
 
-$userEmail = "you@example.com";
+$userEmail = "your email address";
 if (isset($_SESSION["user_id"])) {
     $row = getUserById((int) $_SESSION["user_id"]);
     if ($row && !empty($row["email"])) {

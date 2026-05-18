@@ -296,7 +296,11 @@ function createOrder($userId, $cart)
         }
 
         $pdo->commit();
-        return $orderId;
+        return [
+            "order_id" => $orderId,
+            "items" => $validatedItems,
+            "total" => $totalPrice,
+        ];
     } catch (Exception $e) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();

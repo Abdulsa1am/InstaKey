@@ -1,8 +1,8 @@
 <?php
 
 
-session_start();
 require_once "../shared/functions.php";
+ensureSessionStarted();
 
 if (!isset($_SESSION["cart"])) {
     $_SESSION["cart"] = [];
@@ -62,13 +62,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $userId = isset($_SESSION["user_id"]) ? (int) $_SESSION["user_id"] : null;
 
            
-            $orderId = createOrder($userId, $_SESSION["cart"]);
+            $order = createOrder($userId, $_SESSION["cart"]);
 
-            if ($orderId !== false) {
+            if ($order !== false) {
                
                 $_SESSION["last_order"] = [
-                    "order_id" => $orderId,
-                    "items"    => $_SESSION["cart"],
+                    "order_id" => $order["order_id"],
+                    "items"    => $order["items"],
+                    "total"    => $order["total"],
                     "date"     => date("F j, Y"),
                 ];
                 $_SESSION["cart"] = [];
@@ -79,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $decoded = json_decode($_COOKIE["past_purchases"], true);
                     if (is_array($decoded)) $past = $decoded;
                 }
-                foreach ($_SESSION["last_order"]["items"] as $pid => $item) {
+                foreach ($order["items"] as $pid => $item) {
                     $past[] = (int) $pid;
                 }
                

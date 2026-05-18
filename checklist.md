@@ -145,17 +145,26 @@
   - Searched active PHP files under `customer-pages`, `admin-panel`, and `shared` for `.html` links; none found.
 
 ## Milestone 7: Finish Checkout, Buy Flow, and Confirmation
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Kept checkout cart state in `$_SESSION`.
+  - Confirmed checkout displays product, quantity, unit price, item totals, and overall totals.
+  - Kept update quantity, delete one item, empty cart, and place order actions.
+  - Updated `createOrder()` to validate stock inside a transaction and return the final order summary.
+  - Reduced stock only after successful order and order item inserts.
+  - Stored the validated last order summary in session for confirmation.
+  - Cleared the cart after purchase and updated the `past_purchases` cookie.
+  - Removed fake guest email text from confirmation.
 - remaining tasks:
-  - Complete session cart checkout, order creation, stock update, and confirmation.
+  - Final link/docs cleanup continues in Milestone 8.
 - files changed:
-  - None yet.
+  - `shared/functions.php`
+  - `customer-pages/checkout.php`
+  - `customer-pages/confirmation.php`
 - known issues or risks:
-  - Checkout must not reduce stock until successful order creation.
+  - Purchase flow has syntax validation only so far; database-backed manual purchase testing is part of the final pass.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 8: Link Cleanup and Final Integration
 - status: Not started
