@@ -43,18 +43,26 @@
   - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 2: Build Shared Layout Includes
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Created reusable `shared/header.php`, `shared/nav.php`, and `shared/footer.php`.
+  - Header now shows logo, search, cart count, cart total, and login/account/admin state.
+  - Replaced copied customer-page header, nav, and footer blocks with includes.
+  - Removed temporary HTML layout comments from active PHP pages.
+  - Added small shared style for the header cart total.
 - remaining tasks:
-  - Create shared header, nav, and footer includes.
-  - Replace copied layout blocks in PHP pages.
+  - Home page product sections still need dynamic database rendering in Milestone 3.
 - files changed:
-  - None yet.
+  - `shared/header.php`
+  - `shared/nav.php`
+  - `shared/footer.php`
+  - `styles/style.css`
+  - Customer PHP pages under `customer-pages/`
 - known issues or risks:
-  - Existing pages contain copied layout markup and temporary HTML comments.
+  - Old `.html` links still remain inside home page content and will be removed in later milestones.
+  - Runtime visual check still depends on local Apache/MySQL.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 3: Convert and Finish Home Page
 - status: Not started

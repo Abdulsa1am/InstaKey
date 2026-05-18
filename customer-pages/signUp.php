@@ -75,18 +75,8 @@ if (isset($_POST["signup"])) {
 </head>
 
 <body>
-
-<header>
-  <a href="./index.php" class="header-logo">INSTA <span>KEY</span></a>
-</header>
-
-<nav>
-  <a href="./index.php">Home</a>
-  <a href="./index.php#category-section">Categories</a>
-  <a href="./index.php#game-keys-products">Products</a>
-  <a href="./index.php#past-purchase-section">Past Purchases</a>
-  <a href="./index.php#footer">Footer</a>
-</nav>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
 <main class="login-page">
 
@@ -148,6 +138,6 @@ if (isset($_POST["signup"])) {
   </section>
 
 </main>
-
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 </body>
 </html>
