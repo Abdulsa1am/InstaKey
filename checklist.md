@@ -167,17 +167,24 @@
   - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 8: Link Cleanup and Final Integration
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Searched the repo for `.html` references.
+  - Confirmed active PHP files under `customer-pages`, `admin-panel`, and `shared` no longer link to `.html` pages.
+  - Left old static `.html` reference files in place because they are no longer used by the working PHP site.
+  - Updated README with PHP/MySQL run instructions and `customer-pages/index.php` as the public entry point.
+  - Confirmed no duplicate active `getProductById()` declarations remain outside `shared/functions.php`.
+  - Confirmed no temporary HTML comments remain in active PHP pages.
 - remaining tasks:
-  - Clean active `.html` links, README, paths, and temporary comments.
+  - Final manual and technical verification continues in Milestone 9.
 - files changed:
-  - None yet.
+  - `README.md`
+  - `checklist.md`
 - known issues or risks:
-  - Old `.html` files may remain, but active PHP site must not depend on them.
+  - Old static `.html` files and `shared/shared-layout.html` still contain `.html` references but are inactive reference files.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
+  - Ran repo searches for active `.html` links, temporary comments, broken old requires, and duplicate `getProductById()`.
 
 ## Milestone 9: Final Test Pass
 - status: Not started

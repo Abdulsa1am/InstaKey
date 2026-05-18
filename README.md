@@ -1,154 +1,56 @@
-﻿# InstaKey - Digital Keys E-Commerce Platform
+# InstaKey - PHP Shopping Cart
 
-InstaKey is a storefront prototype for selling digital products such as game keys, gift cards, software licenses, and subscriptions.  
-This milestone currently uses static HTML/CSS pages, with a planned migration to a dynamic PHP + MySQL backend in MS3.
+InstaKey is a PHP and MySQL storefront for selling digital products such as game keys, gift cards, software licenses, and subscriptions. The current working version uses the original visual design with dynamic products, session cart state, checkout/orders, signup/login, and protected admin product management.
 
 ## Project Status
 
-- Current phase: MS2 (static front-end prototype)
-- Next phase: MS3 (dynamic backend migration)
-- Target stack for MS3: PHP, MySQL, session-based auth/cart, server-side rendering
-
-## Core Features (Current)
-
-- Customer storefront pages (home, product detail, search, cart/checkout, order confirmation)
-- Admin interface mock pages (admin login, admin product management)
-- Shared visual system with centralized styles
-- Initial relational schema draft in SQL for migration planning
+- Current phase: completed PHP/MySQL integration
+- Public entry point: `customer-pages/index.php`
+- Admin entry point: `admin-panel/admin-products.php`
+- Database schema and seed data: `database/Tabels.sql`
 
 ## Tech Stack
 
-- HTML5
-- CSS3
-- Planned backend: PHP 8+
-- Planned database: MySQL 8+
+- PHP 8+
+- MySQL/MariaDB
+- PDO
+- PHP sessions
+- HTML/CSS/JavaScript
 
-## Project Structure
+## Run Locally With XAMPP
 
-```text
-InstaKey/
-├── admin-panel/
-│   ├── admin-login.html
-│   └── admin-products.html
-├── customer-pages/
-│   ├── index.html
-│   ├── product.html
-│   ├── search.html
-│   ├── checkout.html
-│   ├── confirmation.html
-│   ├── contact.html
-│   ├── login.html
-│   └── signUp.html
-├── database/
-│   ├── ERD.drawio
-│   └── Tabels.sql
-├── images/
-├── shared/
-│   └── shared-layout.html
-├── styles/
-│   ├── style.css
-│   ├── admin.css
-│   ├── product.css
-│   ├── contact.css
-│   ├── checkout.css
-│   ├── confirmation.css
-│   └── search.css
-├── refactor.md
-└── README.md
-```
+1. Copy or clone the repository into `C:\xampp\htdocs\InstaKey`.
+2. Start Apache and MySQL from the XAMPP Control Panel.
+3. Create a MySQL database named `instakey_db`.
+4. Import `database/Tabels.sql` into `instakey_db`.
+5. Open `http://localhost/InstaKey/customer-pages/index.php`.
 
-## Customer Pages
+The shared database connection is configured in `shared/db.php` for the default XAMPP user `root` with an empty password.
 
-- `index.html`: Home page with categories and featured products
-- `product.html`: Product details and add-to-cart form
-- `search.html`: Search results listing
-- `checkout.html`: Cart and order summary
-- `confirmation.html`: Order confirmation summary
-- `contact.html`: Contact and support page
-- `login.html`: Customer login placeholder
-- `signUp.html`: Customer registration placeholder
+## Main Pages
 
-## Admin Pages
+- `customer-pages/index.php`: dynamic home page and category/product listing
+- `customer-pages/product.php`: product details and add to cart
+- `customer-pages/search.php`: product search results
+- `customer-pages/checkout.php`: session cart and purchase flow
+- `customer-pages/confirmation.php`: last order confirmation
+- `customer-pages/contact.php`: contact page and map
+- `customer-pages/login.php`: unified user/admin login
+- `customer-pages/signUp.php`: customer signup
+- `admin-panel/admin-products.php`: protected admin product management
 
-- `admin-login.html`: Admin access page
-- `admin-products.html`: Add/search/modify/delete product management UI (currently static)
+## Seeded Admin Login
 
-## Database Schema (Planned)
+Use one of the admin accounts from `database/Tabels.sql`:
 
-The schema draft is available in `database/Tabels.sql` and includes:
+- `admin1@instakey.com` / `admin123`
+- `admin2@instakey.com` / `password456`
 
-- `categories`
-- `products`
-- `users`
-- `admins`
-- `keys`
-- `orders`
-- `order_items`
+## Implementation Notes
 
-This schema supports product catalog management, key inventory, user/admin accounts, and order transactions.
-
-## Run Locally (Current Static Version)
-
-1. Clone the repository.
-2. Open the project folder in VS Code.
-3. Run with any static server (recommended) or open `customer-pages/index.html` directly in browser.
-
-Optional using VS Code Live Server:
-
-1. Install the Live Server extension.
-2. Right-click `customer-pages/index.html`.
-3. Select Open with Live Server.
-
-## MS3 Migration Plan (PHP + MySQL)
-
-### 1. Routing and Rendering
-
-- Convert static pages to PHP templates (`.php`).
-- Move repeated layout parts (header, nav, footer) to reusable includes.
-
-### 2. Catalog Data
-
-- Replace hardcoded product/category cards with MySQL queries.
-- Load product detail by URL parameter (example: `product.php?id=...`).
-
-### 3. Cart and Checkout
-
-- Store cart state in `$_SESSION`.
-- Compute subtotals/totals server-side.
-- Persist order and order_items after checkout.
-
-### 4. Authentication and Roles
-
-- Customer login/signup with hashed passwords.
-- Admin login with role-based page protection.
-
-### 5. Key Delivery Flow
-
-- On successful purchase, assign unsold key from `keys` table.
-- Mark assigned key as sold and link it to order data.
-
-## Data Audit Readiness
-
-The current UI intentionally includes hardcoded placeholders (prices, stock, order data, admin sample values).  
-These are expected to be replaced in MS3 by values from:
-
-- MySQL result rows (catalog/admin)
-- `$_SESSION` (cart and auth state)
-- URL parameters (selected product/filter)
-- Persisted order tables (confirmation page)
-
-## Documentation and Change Tracking
-
-- `refactor.md` is the single source of truth for refactor history.
-- Every structural refactor should be logged there with date, reason, and impact.
-
-## Notes
-
-- File naming currently includes `signUp.html` and `Tabels.sql` exactly as committed.
-- Keep naming consistent in links and scripts unless intentionally renamed in a dedicated refactor.
-
-## Contributors
-
-Project developed as part of milestone-based coursework for an e-commerce system prototype.
-
-
+- Shared PDO setup lives in `shared/db.php`.
+- Reusable helpers live in `shared/functions.php`.
+- Shared layout includes live in `shared/header.php`, `shared/nav.php`, and `shared/footer.php`.
+- Cart state is stored in `$_SESSION["cart"]`; no cart table is used.
+- Users and admins remain in separate database tables.
+- Old static `.html` files may still exist for reference, but the working site uses PHP pages.
