@@ -1,7 +1,7 @@
 <?php
 
 
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 ensureSessionStarted();
 
 if (!isset($_SESSION["last_order"]) || empty($_SESSION["last_order"]["items"])) {

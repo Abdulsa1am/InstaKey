@@ -14,6 +14,13 @@ function cleanInput($value)
 function ensureSessionStarted()
 {
     if (session_status() === PHP_SESSION_NONE) {
+        $sessionPath = __DIR__ . "/../var/sessions";
+        if (!is_dir($sessionPath)) {
+            mkdir($sessionPath, 0777, true);
+        }
+        if (is_dir($sessionPath) && is_writable($sessionPath)) {
+            session_save_path($sessionPath);
+        }
         session_start();
     }
 }
