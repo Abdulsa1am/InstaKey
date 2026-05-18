@@ -1,107 +1,72 @@
 <?php
-require_once __DIR__ . "/../functions.php";
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
-// Student 6 - Search page
-// Get keyword from the header search bar
-
-$keyword = "";
-
-if (isset($_GET["q"])) {
-    $keyword = trim($_GET["q"]);
-}
-
-$products = [];
-
-if ($keyword !== "") {
-    $products = searchProducts($keyword);
-}
+$keyword = cleanInput($_GET["q"] ?? "");
+$products = $keyword !== "" ? searchProducts($keyword) : [];
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Search Results - InstaKey</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles/style.css">
-<link rel="stylesheet" href="../styles/search.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results - InstaKey</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/search.css">
 </head>
-
 <body>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
-<header>
-  <a href="./index.php" class="header-logo">INSTA <span>KEY</span></a>
-</header>
+  <div class="search-box">
+    <form method="GET" action="search.php">
+      <input type="text" name="q" placeholder="Search game keys..." value="<?= h($keyword) ?>">
+      <button type="submit">Search</button>
+    </form>
+  </div>
 
-<nav>
-  <a href="./index.php">Home</a>
-  <a href="./index.php#category-section">Categories</a>
-  <a href="./index.php#game-keys-products">Products</a>
-  <a href="./index.php#past-purchase-section">Past Purchases</a>
-  <a href="./index.php#footer">Footer</a>
-</nav>
-
-<div class="search-box">
-  <form method="GET" action="search.php">
-    <input 
-      type="text" 
-      name="q" 
-      placeholder="Search game keys..."
-      value="<?php echo htmlspecialchars($keyword); ?>"
-    >
-    <button type="submit">Search</button>
-  </form>
-</div>
-
-<div class="results">
-
-  <h2>
-    Search Results
-    <?php if ($keyword !== ""): ?>
-      for: <?php echo htmlspecialchars($keyword); ?>
-    <?php endif; ?>
-  </h2>
-
-  <?php if ($keyword === ""): ?>
-
-    <p>Please enter a keyword to search for products.</p>
-
-  <?php elseif (empty($products)): ?>
-
-    <p>No products found.</p>
-
-  <?php else: ?>
-
-    <div class="products">
-
-      <?php foreach ($products as $product): ?>
-
-        <a href="./product.php?id=<?php echo $product['product_id']; ?>" class="card">
-
-          <img 
-            src="../images/<?php echo htmlspecialchars($product['image']); ?>" 
-            alt="<?php echo htmlspecialchars($product['name']); ?>"
-          >
-
-          <div class="card-body">
-            <h4><?php echo htmlspecialchars($product['name']); ?></h4>
-
-            <div class="price">
-              $<?php echo htmlspecialchars($product['price']); ?>
-            </div>
-          </div>
-
-        </a>
-
-      <?php endforeach; ?>
-
+  <section class="results">
+    <div class="section-header">
+      <h2 class="section-title">
+        Search Results<?= $keyword !== "" ? " for: " . h($keyword) : "" ?>
+      </h2>
+      <a href="./index.php#category-section" class="see-all">Browse Categories &rarr;</a>
     </div>
 
-  <?php endif; ?>
+    <?php if ($keyword === ""): ?>
+      <p>Please enter a keyword to search for products.</p>
+    <?php elseif (empty($products)): ?>
+      <p>No products found.</p>
+    <?php else: ?>
+      <div class="products-container">
+        <?php foreach ($products as $product): ?>
+          <div class="product-card">
+            <a href="./product.php?id=<?= (int) $product["product_id"] ?>" class="product-img-link">
+              <div class="product-img">
+                <span class="product-badge badge-trend">result</span>
+                <img src="../images/<?= h($product["image"]) ?>" alt="<?= h($product["name"]) ?>">
+              </div>
+            </a>
+            <div class="product-info">
+              <span class="product-platform"><?= h($product["platform"]) ?></span>
+              <h3 class="product-name"><?= h($product["name"]) ?></h3>
+              <div class="product-footer">
+                <div class="price-wrap">
+                  <span class="product-price"><?= h(number_format((float) $product["price"], 2)) ?>$</span>
+                </div>
+                <div class="btns-container">
+                  <a href="./product.php?id=<?= (int) $product["product_id"] ?>" class="add-btn">+</a>
+                  <a href="./product.php?id=<?= (int) $product["product_id"] ?>" class="wishlist-btn">&#10084;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
+  </section>
 
-</div>
-
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 </body>
 </html>

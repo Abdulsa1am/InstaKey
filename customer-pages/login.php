@@ -1,6 +1,6 @@
 <?php
-session_start();
 require_once "../shared/functions.php";
+ensureSessionStarted();
 
 if (isset($_SESSION["role"]) && $_SESSION["role"] === "admin") {
     header("Location: ../admin-panel/admin-products.php");
@@ -8,7 +8,7 @@ if (isset($_SESSION["role"]) && $_SESSION["role"] === "admin") {
 }
 
 if (isset($_SESSION["role"]) && $_SESSION["role"] === "user") {
-    header("Location: ../index.html");
+    header("Location: ./index.php");
     exit;
 }
 
@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["name"] = $user["name"];
             unset($_SESSION["admin_id"]);
-            header("Location: ../index.html");
+            header("Location: ./index.php");
             exit;
         }
 
@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <body>
   <main class="admin-login-page">
     <div class="admin-login-card">
-      <a href="../index.html" class="admin-login-logo">INSTA <span>KEY</span></a>
+      <a href="./index.php" class="admin-login-logo">INSTA <span>KEY</span></a>
       <p class="admin-login-subtitle">Login to your account</p>
 
       <?php if ($error !== ""): ?>
@@ -85,7 +85,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </form>
 
       <div class="admin-back-link">
-        <a href="../index.html">&larr; Back to Store</a>
+        <a href="./index.php">&larr; Back to Store</a>
+        <a href="./signUp.php">Create Account &rarr;</a>
       </div>
     </div>
   </main>
