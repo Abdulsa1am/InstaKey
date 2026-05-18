@@ -187,14 +187,24 @@
   - Ran repo searches for active `.html` links, temporary comments, broken old requires, and duplicate `getProductById()`.
 
 ## Milestone 9: Final Test Pass
-- status: Not started
+- status: Blocked
 - completed tasks:
-  - None.
+  - Ran PHP syntax checks on all PHP files with `C:\xampp\php\php.exe -l`.
+  - Confirmed MySQL is reachable.
+  - Confirmed `instakey_db` exists with expected tables.
+  - Confirmed seeded database has 11 products and 2 admins.
+  - Tried HTTP checks through `http://localhost/InstaKey/customer-pages/index.php`.
+  - Tried a temporary PHP server at `http://127.0.0.1:8088`.
 - remaining tasks:
-  - Run final customer, user, admin, and technical checks.
+  - Manually test the full customer flow in a browser.
+  - Manually test signup and user login.
+  - Manually test seeded admin login and admin product CRUD.
+  - Check browser console for JavaScript errors.
 - files changed:
-  - None yet.
+  - `checklist.md`
 - known issues or risks:
-  - Manual tests require running XAMPP Apache/MySQL and seeded database.
+  - Local HTTP requests timed out in this environment, so browser/manual flow could not be completed here.
+  - Manual testing should use `http://localhost/InstaKey/customer-pages/index.php` after starting Apache and MySQL in XAMPP.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Not tested locally: Apache and temporary PHP server requests timed out before pages returned.
+  - Technical checks completed: PHP syntax passed, database and seed data confirmed.
