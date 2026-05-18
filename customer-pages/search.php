@@ -1,13 +1,10 @@
 <?php
-require_once __DIR__ . "/../functions.php";
-
-// Student 6 - Search page
-// Get keyword from the header search bar
+require_once __DIR__ . "/../shared/functions.php";
 
 $keyword = "";
 
 if (isset($_GET["q"])) {
-    $keyword = trim($_GET["q"]);
+    $keyword = cleanInput($_GET["q"]);
 }
 
 $products = [];

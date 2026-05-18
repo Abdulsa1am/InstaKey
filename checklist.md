@@ -1,12 +1,12 @@
 # InstaKey Project Checklist
 
 ## Setup: Milestone Tracking
-- status: In progress
+- status: Done
 - completed tasks:
   - Created feature branch `complete-php-shopping-cart`.
   - Added project checklist file before implementation work.
 - remaining tasks:
-  - Commit and push checklist setup.
+  - None.
 - files changed:
   - `checklist.md`
 - known issues or risks:
@@ -14,22 +14,33 @@
   - PHP is available at `C:\xampp\php\php.exe`, not as `php` on PATH.
   - Database/manual browser testing depends on local XAMPP services and `instakey_db`.
 - manual tests completed:
-  - Not tested locally: setup-only checklist change.
+  - Committed and pushed setup checklist on `complete-php-shopping-cart`.
 
 ## Milestone 1: Normalize Shared Backend Foundation
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Standardized `shared/db.php` to use PDO with utf8mb4, exception mode, and associative fetches.
+  - Added shared escaping, input cleaning, session, cart, catalog, auth, admin, upload, and order helpers to `shared/functions.php`.
+  - Fixed broken require paths in search and signup pages.
+  - Removed duplicate admin `getProductById()` and moved admin helper usage to shared functions.
+  - Replaced local duplicate escaping helpers in product, checkout, and confirmation pages with shared `h()`.
 - remaining tasks:
-  - Standardize shared DB/functions files and helpers.
-  - Remove duplicate helper declarations and broken require paths.
+  - Shared layout replacement continues in Milestone 2.
 - files changed:
-  - None yet.
+  - `shared/db.php`
+  - `shared/functions.php`
+  - `admin-panel/admin-products.php`
+  - `customer-pages/search.php`
+  - `customer-pages/signUp.php`
+  - `customer-pages/contact.php`
+  - `customer-pages/product.php`
+  - `customer-pages/checkout.php`
+  - `customer-pages/confirmation.php`
 - known issues or risks:
-  - `admin-panel/admin-products.php` redeclares `getProductById()`.
-  - `customer-pages/search.php` and `customer-pages/signUp.php` reference missing root shared files.
+  - Passwords intentionally remain plain text to match seeded admin credentials.
+  - Runtime DB tests still require XAMPP MySQL and seeded `instakey_db`.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 2: Build Shared Layout Includes
 - status: Not started

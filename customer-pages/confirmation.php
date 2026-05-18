@@ -23,18 +23,10 @@ $cartCount = 0;
 
 $userEmail = "you@example.com";
 if (isset($_SESSION["user_id"])) {
-    global $pdo;
-    require_once "../shared/db.php";
-    $stmt = $pdo->prepare("SELECT email FROM users WHERE user_id = ?");
-    $stmt->execute([(int) $_SESSION["user_id"]]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    $row = getUserById((int) $_SESSION["user_id"]);
     if ($row && !empty($row["email"])) {
         $userEmail = $row["email"];
     }
-}
-
-function e($s) {
-    return htmlspecialchars((string) $s, ENT_QUOTES, "UTF-8");
 }
 ?>
 <!DOCTYPE html>
@@ -114,7 +106,7 @@ function e($s) {
       </div>
       <div class="success-text">
         <h1>Thank you for your order!</h1>
-        <p>Your purchase was successful. Your digital keys and codes have been emailed to <strong><?= e($userEmail) ?></strong>. Check your inbox (and spam folder) within a few minutes.</p>
+        <p>Your purchase was successful. Your digital keys and codes have been emailed to <strong><?= h($userEmail) ?></strong>. Check your inbox (and spam folder) within a few minutes.</p>
       </div>
     </div>
 
@@ -126,7 +118,7 @@ function e($s) {
       </div>
       <div class="meta-card">
         <div class="meta-label">Date Placed</div>
-        <div class="meta-value"><?= e($date) ?></div>
+        <div class="meta-value"><?= h($date) ?></div>
       </div>
       <div class="meta-card">
         <div class="meta-label">Delivery Method</div>
@@ -162,11 +154,11 @@ function e($s) {
               <td>
                 <div class="table-product">
                   <img class="table-img"
-                       src="../images/<?= e($item["image"]) ?>"
-                       alt="<?= e($item["name"]) ?>">
+                       src="../images/<?= h($item["image"]) ?>"
+                       alt="<?= h($item["name"]) ?>">
                   <div>
-                    <div class="table-product-name"><?= e($item["name"]) ?></div>
-                    <div class="table-product-platform"><?= e($platform) ?> &mdash; <?= e($category) ?></div>
+                    <div class="table-product-name"><?= h($item["name"]) ?></div>
+                    <div class="table-product-platform"><?= h($platform) ?> &mdash; <?= h($category) ?></div>
                   </div>
                 </div>
               </td>

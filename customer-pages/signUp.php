@@ -1,39 +1,23 @@
 <?php
-require_once __DIR__ . "/../db.php";
-
-// Student 6 - Signup page
-// Converted from signUp.html to signUp.php
+require_once __DIR__ . "/../shared/functions.php";
 
 $message = "";
 $error = "";
 
 if (isset($_POST["signup"])) {
 
-    $name = trim($_POST["name"]);
-    $email = trim($_POST["email"]);
-    $password = trim($_POST["password"]);
+    $name = cleanInput($_POST["name"] ?? "");
+    $email = cleanInput($_POST["email"] ?? "");
+    $password = trim((string) ($_POST["password"] ?? ""));
 
     if ($name === "" || $email === "" || $password === "") {
         $error = "All fields are required.";
     } else {
         try {
-            // Check if email already exists
-            $checkSql = "SELECT * FROM users WHERE email = ?";
-            $checkStmt = $pdo->prepare($checkSql);
-            $checkStmt->execute([$email]);
-
-            if ($checkStmt->rowCount() > 0) {
+            if (getUserByEmail($email)) {
                 $error = "This email is already registered.";
             } else {
-                // Important:
-                // Password is stored as plain text here because current loginUser()
-                // compares plain text passwords. Later, the team can upgrade to password_hash().
-                $sql = "INSERT INTO users (name, email, password)
-                        VALUES (?, ?, ?)";
-
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([$name, $email, $password]);
-
+                createUser($name, $email, $password);
                 $message = "Account created successfully. You can now login.";
             }
 
