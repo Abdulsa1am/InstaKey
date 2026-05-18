@@ -104,17 +104,23 @@
   - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 5: Finish Search and Signup
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Rebuilt `search.php` to use the `q` parameter and shared `searchProducts()`.
+  - Updated search results to use the same product-card style as the home page.
+  - Ensured search result links point to `product.php?id=PRODUCT_ID`.
+  - Updated `signUp.php` to use shared functions and shared layout.
+  - Added PHP validation for required fields, valid email, minimum password length, and duplicate email checks.
+  - Kept signup password storage consistent with current plain-text login/admin seed data.
 - remaining tasks:
-  - Fix search and signup backend/layout integration.
+  - Login and admin protection continue in Milestone 6.
 - files changed:
-  - None yet.
+  - `customer-pages/search.php`
+  - `customer-pages/signUp.php`
 - known issues or risks:
-  - Signup/login must keep password handling consistent with seeded admin credentials.
+  - Signup was syntax-checked but not manually submitted against the database yet.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 6: Fix Unified Login and Admin Protection
 - status: Not started

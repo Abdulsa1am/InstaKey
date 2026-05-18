@@ -1,8 +1,11 @@
 <?php
 require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
 $message = "";
 $error = "";
+$name = "";
+$email = "";
 
 if (isset($_POST["signup"])) {
 
@@ -12,6 +15,10 @@ if (isset($_POST["signup"])) {
 
     if ($name === "" || $email === "" || $password === "") {
         $error = "All fields are required.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address.";
+    } elseif (strlen($password) < 6) {
+        $error = "Password must be at least 6 characters.";
     } else {
         try {
             if (getUserByEmail($email)) {
@@ -89,13 +96,13 @@ if (isset($_POST["signup"])) {
 
     <?php if ($message !== ""): ?>
       <p style="color: green; margin-bottom: 1rem;">
-        <?php echo htmlspecialchars($message); ?>
+        <?= h($message) ?>
       </p>
     <?php endif; ?>
 
     <?php if ($error !== ""): ?>
       <p style="color: red; margin-bottom: 1rem;">
-        <?php echo htmlspecialchars($error); ?>
+        <?= h($error) ?>
       </p>
     <?php endif; ?>
 
@@ -103,12 +110,12 @@ if (isset($_POST["signup"])) {
 
       <div class="login-field">
         <label for="name">Full Name</label>
-        <input type="text" name="name" id="name" placeholder="Enter your full name">
+        <input type="text" name="name" id="name" value="<?= h($name) ?>" placeholder="Enter your full name">
       </div>
 
       <div class="login-field">
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" placeholder="Enter your email">
+        <input type="email" name="email" id="email" value="<?= h($email) ?>" placeholder="Enter your email">
       </div>
 
       <div class="login-field">
