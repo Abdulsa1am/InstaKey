@@ -123,17 +123,26 @@
   - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 6: Fix Unified Login and Admin Protection
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Kept `customer-pages/login.php` as the unified login page for users and admins.
+  - Fixed user login/session redirects to `customer-pages/index.php`.
+  - Kept admin login redirect to `admin-panel/admin-products.php`.
+  - Confirmed `admin-panel/admin-login.php` redirects to the unified login page.
+  - Confirmed admin pages use `requireAdmin()` and `$_SESSION["role"] === "admin"` protection.
+  - Removed the active admin brand link to `index.html`.
+  - Kept add, edit, search, and delete product management in `admin-products.php`.
+  - Added client-side image extension validation to match server upload validation.
 - remaining tasks:
-  - Fix login redirects, admin guard, admin CRUD, and image upload validation.
+  - Checkout and confirmation purchase flow continue in Milestone 7.
 - files changed:
-  - None yet.
+  - `customer-pages/login.php`
+  - `admin-panel/admin-products.php`
 - known issues or risks:
-  - Active login redirects currently point to `index.html`.
+  - Admin CRUD has syntax validation only so far; database/browser manual checks are part of the final pass.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
+  - Searched active PHP files under `customer-pages`, `admin-panel`, and `shared` for `.html` links; none found.
 
 ## Milestone 7: Finish Checkout, Buy Flow, and Confirmation
 - status: Not started

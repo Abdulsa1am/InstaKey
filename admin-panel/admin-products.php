@@ -125,7 +125,7 @@ $products = $stmt->fetchAll();
 </head>
 <body>
   <header class="admin-topbar">
-    <a href="../index.html" class="admin-brand">INSTA <span>KEY</span></a>
+    <a href="../customer-pages/index.php" class="admin-brand">INSTA <span>KEY</span></a>
 
     <div class="admin-topbar-right">
       <div class="admin-name">Admin: <?= h($_SESSION["name"] ?? "Admin") ?></div>
@@ -422,6 +422,16 @@ $products = $stmt->fetchAll();
         if (fileInput.files.length > 0 && fileInput.files[0].size > 5 * 1024 * 1024) {
           event.preventDefault();
           showClientError("Image size must be 5MB or less.");
+          return;
+        }
+
+        if (fileInput.files.length > 0) {
+          const allowedExtensions = ["jpg", "jpeg", "png", "gif", "webp"];
+          const extension = fileInput.files[0].name.split(".").pop().toLowerCase();
+          if (!allowedExtensions.includes(extension)) {
+            event.preventDefault();
+            showClientError("Image must be JPG, PNG, GIF, or WEBP.");
+          }
         }
       });
     });
