@@ -1,7 +1,9 @@
+/* Admin pages shared styles (admin-login, admin-products, and PHP admin views) */
+
 .admin-topbar {
   background: var(--white);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   padding: 1rem 5rem;
   display: flex;
   align-items: center;
@@ -42,7 +44,8 @@
   gap: 0.8rem;
 }
 
-.admin-name {
+.admin-name,
+#admin-name {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--text);
@@ -57,7 +60,8 @@
 .admin-main-btn,
 .admin-secondary-btn,
 .admin-danger-btn,
-.admin-link-btn {
+.admin-link-btn,
+#delete-btn {
   border: none;
   text-decoration: none;
   padding: 0.85rem 1.15rem;
@@ -99,12 +103,14 @@
   color: var(--text);
 }
 
-.admin-danger-btn {
+.admin-danger-btn,
+#delete-btn {
   background: var(--gold);
   color: var(--text);
 }
 
-.admin-danger-btn:hover {
+.admin-danger-btn:hover,
+#delete-btn:hover {
   background: var(--gold-dark);
   color: var(--white);
 }
@@ -167,7 +173,7 @@
   border: 1.5px solid var(--border);
   border-radius: 18px;
   padding: 1.5rem;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
 .admin-card-wide {
@@ -213,7 +219,8 @@
   flex-wrap: wrap;
 }
 
-.admin-field label {
+.admin-field label,
+.found-product-label {
   display: block;
   font-size: 0.84rem;
   font-weight: 600;
@@ -245,10 +252,11 @@
 .admin-field select:focus,
 .admin-field textarea:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(52,145,203,0.12);
+  box-shadow: 0 0 0 3px rgba(52, 145, 203, 0.12);
 }
 
-.admin-alert {
+.admin-alert,
+#login-error {
   border-radius: 10px;
   font-size: 0.86rem;
   padding: 0.85rem 1rem;
@@ -256,7 +264,8 @@
   margin-bottom: 1rem;
 }
 
-.admin-alert-error {
+.admin-alert-error,
+#login-error {
   background: rgba(203, 161, 53, 0.10);
   border: 1px solid rgba(203, 161, 53, 0.35);
   color: var(--gold-dark);
@@ -288,7 +297,7 @@
   border: 1.5px solid var(--border);
   border-radius: 20px;
   padding: 2.2rem;
-  box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 
 .admin-back-link {
@@ -305,6 +314,38 @@
 
 .admin-back-link a:hover {
   color: var(--blue-dark);
+}
+
+.found-product-wrap {
+  margin-top: 1rem;
+}
+
+#found-product {
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.found-product-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.delete-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.delete-wrap {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .admin-table-wrap {
