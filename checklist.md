@@ -65,18 +65,24 @@
   - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 3: Convert and Finish Home Page
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Rebuilt `customer-pages/index.php` as the public PHP home page.
+  - Loaded categories and product cards from the database.
+  - Linked product cards to `product.php?id=PRODUCT_ID`.
+  - Kept the existing hero, category, product-card, and past-purchase visual classes.
+  - Added category filtering through the existing `category` query parameter.
+  - Kept past purchases based on the `past_purchases` cookie and database product IDs.
+  - Removed active `.html` links from the home page.
 - remaining tasks:
-  - Make home page fully dynamic from database products.
-  - Fix active home links and past purchases.
+  - Product/contact page behavior continues in Milestone 4.
 - files changed:
-  - None yet.
+  - `customer-pages/index.php`
 - known issues or risks:
-  - Current home page still contains hardcoded product cards and `.html` links.
+  - Category counts reflect current seeded database data, so empty categories show zero products.
+  - Runtime DB/manual browser tests still require local XAMPP services and seeded data.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 4: Finish Product and Contact Pages Integration
 - status: Not started
