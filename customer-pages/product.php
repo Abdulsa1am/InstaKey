@@ -1,6 +1,6 @@
 <?php
-session_start();
 require_once "../shared/functions.php";
+ensureSessionStarted();
 
 $productId = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 $product = getProductById($productId);
@@ -17,11 +17,14 @@ if (!$product) {
   </head>
 
   <body>
+    <?php include __DIR__ . "/../shared/header.php"; ?>
+    <?php include __DIR__ . "/../shared/nav.php"; ?>
     <div style="padding:60px;text-align:center;">
       <h2>Product not found</h2>
       <p>Sorry, this product does not exist or has been removed.</p>
       <a href="./index.php">&larr; Back to Home</a>
     </div>
+    <?php include __DIR__ . "/../shared/footer.php"; ?>
   </body>
 
   </html>
@@ -35,7 +38,9 @@ $addToCartSuccess = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_to_cart"])) {
   $qty = isset($_POST["qty"]) ? (int) $_POST["qty"] : 0;
 
-  if ($qty < 1) {
+  if ((int) $product["stock"] < 1) {
+    $addToCartError = "This product is currently out of stock.";
+  } elseif ($qty < 1) {
     $addToCartError = "Please enter a quantity of at least 1.";
   } elseif ($qty > (int) $product["stock"]) {
     $addToCartError = "Not enough stock. Only " . $product["stock"] . " available.";
@@ -133,17 +138,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_to_cart"])) {
 
           <p class="qty-label">Quantity</p>
           <div class="qty-row">
-            <input type="number" id="qty" name="qty" min="1" max="<?= (int) $product["stock"] ?>" value="1" required>
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+            <input type="number" id="qty" name="qty" min="1" max="<?= (int) $product["stock"] ?>" value="<?= (int) $product["stock"] > 0 ? 1 : 0 ?>" required>
+            <button type="submit" class="add-to-cart-btn" <?= (int) $product["stock"] < 1 ? "disabled" : "" ?>>Add to Cart</button>
           </div>
 
-          <div id="qty-error" style="display:none;">
-            Not enough stock. Please enter a quantity of <?= (int) $product["stock"] ?> or less.
+          <div id="qty-error" style="<?= $addToCartError !== "" ? "display:block;" : "display:none;" ?>">
+            <?= $addToCartError !== "" ? h($addToCartError) : "Not enough stock. Please enter a quantity of " . (int) $product["stock"] . " or less." ?>
           </div>
-
-          <?php if ($addToCartError !== ""): ?>
-            <div id="qty-error" style="display:block;"><?= h($addToCartError) ?></div>
-          <?php endif; ?>
           <?php if ($addToCartSuccess !== ""): ?>
             <div class="cart-success-msg"
               style="margin-top:10px;padding:10px 14px;background:#e7f7ec;color:#1b6b35;border-radius:6px;font-weight:600;">

@@ -85,17 +85,23 @@
   - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 4: Finish Product and Contact Pages Integration
-- status: Not started
+- status: Done
 - completed tasks:
-  - None.
+  - Confirmed `product.php` loads products from the database by ID only.
+  - Updated product-not-found output to use the shared header, nav, and footer.
+  - Kept add-to-cart in `$_SESSION["cart"]` without reducing stock.
+  - Added server handling for out-of-stock products and retained JS quantity validation.
+  - Removed duplicate quantity error markup on the product page.
+  - Confirmed `contact.php` uses shared includes and keeps address, phone, email, and Google Map.
 - remaining tasks:
-  - Integrate product/contact pages with shared layout and helpers.
+  - Search and signup are completed in Milestone 5.
 - files changed:
-  - None yet.
+  - `customer-pages/product.php`
+  - `customer-pages/contact.php`
 - known issues or risks:
-  - Product page currently has duplicated layout and local escaping helper.
+  - Product/contact manual browser checks still require local Apache.
 - manual tests completed:
-  - Not tested locally: not implemented yet.
+  - Ran `C:\xampp\php\php.exe -l` on all PHP files successfully.
 
 ## Milestone 5: Finish Search and Signup
 - status: Not started
