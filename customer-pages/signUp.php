@@ -1,39 +1,30 @@
 <?php
-require_once __DIR__ . "/../shared/db.php";
-
-// Student 6 - Signup page
-// Converted from signUp.html to signUp.php
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
 $message = "";
 $error = "";
+$name = "";
+$email = "";
 
 if (isset($_POST["signup"])) {
 
-    $name = trim($_POST["name"]);
-    $email = trim($_POST["email"]);
-    $password = trim($_POST["password"]);
+    $name = cleanInput($_POST["name"] ?? "");
+    $email = cleanInput($_POST["email"] ?? "");
+    $password = trim((string) ($_POST["password"] ?? ""));
 
     if ($name === "" || $email === "" || $password === "") {
         $error = "All fields are required.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address.";
+    } elseif (strlen($password) < 6) {
+        $error = "Password must be at least 6 characters.";
     } else {
         try {
-            // Check if email already exists
-            $checkSql = "SELECT * FROM users WHERE email = ?";
-            $checkStmt = $pdo->prepare($checkSql);
-            $checkStmt->execute([$email]);
-
-            if ($checkStmt->rowCount() > 0) {
+            if (getUserByEmail($email)) {
                 $error = "This email is already registered.";
             } else {
-                // Important:
-                // Password is stored as plain text here because current loginUser()
-                // compares plain text passwords. Later, the team can upgrade to password_hash().
-                $sql = "INSERT INTO users (name, email, password)
-                        VALUES (?, ?, ?)";
-
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute([$name, $email, $password]);
-
+                createUser($name, $email, $password);
                 $message = "Account created successfully. You can now login.";
             }
 
@@ -91,7 +82,8 @@ if (isset($_POST["signup"])) {
 </head>
 
 <body>
-<?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
 <main class="login-page">
 
@@ -104,13 +96,13 @@ if (isset($_POST["signup"])) {
 
     <?php if ($message !== ""): ?>
       <p style="color: green; margin-bottom: 1rem;">
-        <?php echo htmlspecialchars($message); ?>
+        <?= h($message) ?>
       </p>
     <?php endif; ?>
 
     <?php if ($error !== ""): ?>
       <p style="color: red; margin-bottom: 1rem;">
-        <?php echo htmlspecialchars($error); ?>
+        <?= h($error) ?>
       </p>
     <?php endif; ?>
 
@@ -118,12 +110,12 @@ if (isset($_POST["signup"])) {
 
       <div class="login-field">
         <label for="name">Full Name</label>
-        <input type="text" name="name" id="name" placeholder="Enter your full name">
+        <input type="text" name="name" id="name" value="<?= h($name) ?>" placeholder="Enter your full name">
       </div>
 
       <div class="login-field">
         <label for="email">Email</label>
-        <input type="email" name="email" id="email" placeholder="Enter your email">
+        <input type="email" name="email" id="email" value="<?= h($email) ?>" placeholder="Enter your email">
       </div>
 
       <div class="login-field">
@@ -153,7 +145,6 @@ if (isset($_POST["signup"])) {
   </section>
 
 </main>
-<?php require __DIR__ . "/../shared/footer.php"; ?>
-
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 </body>
 </html>

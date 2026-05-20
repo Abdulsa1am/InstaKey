@@ -1,98 +1,6 @@
 <?php
-session_start();
-require_once "../shared/functions.php";
-
-if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "admin") {
-    header("Location: ../customer-pages/login.php");
-    exit;
-}
-
-function getCategories()
-{
-    global $pdo;
-
-    $stmt = $pdo->query("SELECT category_id, category_name FROM categories ORDER BY category_name");
-    return $stmt->fetchAll();
-}
-
-function getProductById($productId)
-{
-    global $pdo;
-
-    $stmt = $pdo->prepare("SELECT * FROM products WHERE product_id = :product_id");
-    $stmt->execute(["product_id" => $productId]);
-    return $stmt->fetch();
-}
-
-function saveProductImage($fieldName, $oldImage = "")
-{
-    if (!isset($_FILES[$fieldName]) || $_FILES[$fieldName]["error"] === UPLOAD_ERR_NO_FILE) {
-        return $oldImage;
-    }
-
-    if ($_FILES[$fieldName]["error"] !== UPLOAD_ERR_OK) {
-        throw new Exception("Image upload failed.");
-    }
-
-    $allowedExtensions = ["jpg", "jpeg", "png", "gif", "webp"];
-    $extension = strtolower(pathinfo($_FILES[$fieldName]["name"], PATHINFO_EXTENSION));
-
-    if (!in_array($extension, $allowedExtensions, true)) {
-        throw new Exception("Image must be JPG, PNG, GIF, or WEBP.");
-    }
-
-    if ($_FILES[$fieldName]["size"] > 5 * 1024 * 1024) {
-        throw new Exception("Image size must be 5MB or less.");
-    }
-
-    $directory = __DIR__ . "/../images/";
-    $fileName = uniqid("product_", true) . "." . $extension;
-    $target = $directory . $fileName;
-
-    if (!move_uploaded_file($_FILES[$fieldName]["tmp_name"], $target)) {
-        throw new Exception("Could not save uploaded image.");
-    }
-
-    return $fileName;
-}
-
-function productDataFromPost()
-{
-    $categoryId = cleanInput($_POST["category_id"] ?? "");
-
-    return [
-        "name" => cleanInput($_POST["name"] ?? ""),
-        "description" => cleanInput($_POST["description"] ?? ""),
-        "price" => cleanInput($_POST["price"] ?? ""),
-        "stock" => cleanInput($_POST["stock"] ?? ""),
-        "platform" => cleanInput($_POST["platform"] ?? ""),
-        "region" => cleanInput($_POST["region"] ?? ""),
-        "category_id" => $categoryId === "" ? null : (int) $categoryId
-    ];
-}
-
-function validateProductData($data)
-{
-    $errors = [];
-
-    if ($data["name"] === "") {
-        $errors[] = "Product name is required.";
-    }
-
-    if ($data["price"] === "" || !is_numeric($data["price"]) || (float) $data["price"] < 0) {
-        $errors[] = "Price must be a valid number.";
-    }
-
-    if ($data["stock"] === "" || filter_var($data["stock"], FILTER_VALIDATE_INT) === false || (int) $data["stock"] < 0) {
-        $errors[] = "Stock must be a valid whole number.";
-    }
-
-    if ($data["category_id"] !== null && $data["category_id"] <= 0) {
-        $errors[] = "Choose a valid category.";
-    }
-
-    return $errors;
-}
+require_once __DIR__ . "/../shared/functions.php";
+requireAdmin();
 
 $message = cleanInput($_GET["message"] ?? "");
 $error = "";
@@ -514,6 +422,16 @@ $products = $stmt->fetchAll();
         if (fileInput.files.length > 0 && fileInput.files[0].size > 5 * 1024 * 1024) {
           event.preventDefault();
           showClientError("Image size must be 5MB or less.");
+          return;
+        }
+
+        if (fileInput.files.length > 0) {
+          const allowedExtensions = ["jpg", "jpeg", "png", "gif", "webp"];
+          const extension = fileInput.files[0].name.split(".").pop().toLowerCase();
+          if (!allowedExtensions.includes(extension)) {
+            event.preventDefault();
+            showClientError("Image must be JPG, PNG, GIF, or WEBP.");
+          }
         }
       });
     });

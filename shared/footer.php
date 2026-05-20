@@ -2,7 +2,7 @@
   <div class="footer-grid">
     <div>
       <a href="#announce" class="footer-logo">Insta <span>Key</span></a>
-      <p>Your ultimate gaming destination. Points, cards, subscriptions, all in one place.</p>
+      <p>Your ultimate gaming destination. Points, cards, Subscriptions &mdash; all in one Place.</p>
     </div>
 
     <div class="footer-col">
@@ -43,7 +43,7 @@
   </div>
 
   <div class="footer-bottom">
-    <p>&copy; 2026 InstaKey. All rights reserved.</p>
+    <p>&copy; 2026 InstaKey. All rights reserved. ZAYR</p>
     <div class="footer-socials">
       <a href="https://x.com" aria-label="X (Twitter)">&#120143;</a>
       <a href="https://instagram.com" aria-label="Instagram">ig</a>

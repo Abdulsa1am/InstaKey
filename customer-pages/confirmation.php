@@ -1,8 +1,8 @@
 <?php
 
 
-session_start();
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
 if (!isset($_SESSION["last_order"]) || empty($_SESSION["last_order"]["items"])) {
     header("Location: index.php");
@@ -14,27 +14,21 @@ $orderId = (int) $order["order_id"];
 $items   = $order["items"];
 $date    = $order["date"];
 
-$subtotal = 0.0;
+$subtotal = isset($order["total"]) ? (float) $order["total"] : 0.0;
 foreach ($items as $item) {
-    $subtotal += (float) $item["price"] * (int) $item["quantity"];
+    if (!isset($order["total"])) {
+        $subtotal += (float) $item["price"] * (int) $item["quantity"];
+    }
 }
 
 $cartCount = 0;
 
-$userEmail = "you@example.com";
+$userEmail = "your email address";
 if (isset($_SESSION["user_id"])) {
-    global $pdo;
-    require_once "../shared/db.php";
-    $stmt = $pdo->prepare("SELECT email FROM users WHERE user_id = ?");
-    $stmt->execute([(int) $_SESSION["user_id"]]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    $row = getUserById((int) $_SESSION["user_id"]);
     if ($row && !empty($row["email"])) {
         $userEmail = $row["email"];
     }
-}
-
-function e($s) {
-    return htmlspecialchars((string) $s, ENT_QUOTES, "UTF-8");
 }
 ?>
 <!DOCTYPE html>
@@ -48,7 +42,8 @@ function e($s) {
   <link rel="stylesheet" href="../styles/confirmation.css">
 </head>
 <body>
-  <?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
   <div class="breadcrumb">
     <a href="./index.php">Home</a>
@@ -70,7 +65,7 @@ function e($s) {
       </div>
       <div class="success-text">
         <h1>Thank you for your order!</h1>
-        <p>Your purchase was successful. Your digital keys and codes have been emailed to <strong><?= e($userEmail) ?></strong>. Check your inbox (and spam folder) within a few minutes.</p>
+        <p>Your purchase was successful. Your digital keys and codes have been emailed to <strong><?= h($userEmail) ?></strong>. Check your inbox (and spam folder) within a few minutes.</p>
       </div>
     </div>
 
@@ -82,7 +77,7 @@ function e($s) {
       </div>
       <div class="meta-card">
         <div class="meta-label">Date Placed</div>
-        <div class="meta-value"><?= e($date) ?></div>
+        <div class="meta-value"><?= h($date) ?></div>
       </div>
       <div class="meta-card">
         <div class="meta-label">Delivery Method</div>
@@ -118,11 +113,11 @@ function e($s) {
               <td>
                 <div class="table-product">
                   <img class="table-img"
-                       src="../images/<?= e($item["image"]) ?>"
-                       alt="<?= e($item["name"]) ?>">
+                       src="../images/<?= h($item["image"]) ?>"
+                       alt="<?= h($item["name"]) ?>">
                   <div>
-                    <div class="table-product-name"><?= e($item["name"]) ?></div>
-                    <div class="table-product-platform"><?= e($platform) ?> &mdash; <?= e($category) ?></div>
+                    <div class="table-product-name"><?= h($item["name"]) ?></div>
+                    <div class="table-product-platform"><?= h($platform) ?> &mdash; <?= h($category) ?></div>
                   </div>
                 </div>
               </td>
@@ -180,7 +175,7 @@ function e($s) {
     </div>
 
   </div>
-  <?php require __DIR__ . "/../shared/footer.php"; ?>
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 
 </body>
 </html>

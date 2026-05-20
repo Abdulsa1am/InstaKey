@@ -1,114 +1,122 @@
 <?php
-session_start();
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
 $productId = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 $product = getProductById($productId);
 
 if (!$product) {
-    ?>
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <title>Product Not Found — InstaKey</title>
-      <link rel="stylesheet" href="../styles/style.css">
-    </head>
-    <body>
-      <?php $activePage = "products"; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
-      <div style="padding:60px;text-align:center;">
-        <h2>Product not found</h2>
-        <p>Sorry, this product does not exist or has been removed.</p>
-        <a href="./index.php">&larr; Back to Home</a>
-      </div>
-      <?php require __DIR__ . "/../shared/footer.php"; ?>
-    </body>
-    </html>
-    <?php
-    exit;
+  ?>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Product Not Found — InstaKey</title>
+    <link rel="stylesheet" href="../styles/style.css">
+  </head>
+
+  <body>
+    <?php include __DIR__ . "/../shared/header.php"; ?>
+    <?php include __DIR__ . "/../shared/nav.php"; ?>
+    <div style="padding:60px;text-align:center;">
+      <h2>Product not found</h2>
+      <p>Sorry, this product does not exist or has been removed.</p>
+      <a href="./index.php">&larr; Back to Home</a>
+    </div>
+    <?php include __DIR__ . "/../shared/footer.php"; ?>
+  </body>
+
+  </html>
+  <?php
+  exit;
 }
 
 $addToCartError = "";
 $addToCartSuccess = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["add_to_cart"])) {
-    $qty = isset($_POST["qty"]) ? (int) $_POST["qty"] : 0;
+  $qty = isset($_POST["qty"]) ? (int) $_POST["qty"] : 0;
 
-    if ($qty < 1) {
-        $addToCartError = "Please enter a quantity of at least 1.";
-    } elseif ($qty > (int) $product["stock"]) {
-        $addToCartError = "Not enough stock. Only " . $product["stock"] . " available.";
-    } else {
-        if (!isset($_SESSION["cart"])) {
-            $_SESSION["cart"] = [];
-        }
-
-        $pid = (int) $product["product_id"];
-
-        if (isset($_SESSION["cart"][$pid])) {
-            $newQty = $_SESSION["cart"][$pid]["quantity"] + $qty;
-            if ($newQty > (int) $product["stock"]) {
-                $addToCartError = "You already have " . $_SESSION["cart"][$pid]["quantity"]
-                    . " in your cart. Adding " . $qty . " exceeds stock (" . $product["stock"] . ").";
-            } else {
-                $_SESSION["cart"][$pid]["quantity"] = $newQty;
-                $addToCartSuccess = "Cart updated! You now have " . $newQty . " in your cart.";
-            }
-        } else {
-            $_SESSION["cart"][$pid] = [
-                "quantity" => $qty,
-                "price"    => (float) $product["price"],
-                "name"     => $product["name"],
-                "image"    => $product["image"],
-            ];
-            $addToCartSuccess = "Added to cart!";
-        }
+  if ((int) $product["stock"] < 1) {
+    $addToCartError = "This product is currently out of stock.";
+  } elseif ($qty < 1) {
+    $addToCartError = "Please enter a quantity of at least 1.";
+  } elseif ($qty > (int) $product["stock"]) {
+    $addToCartError = "Not enough stock. Only " . $product["stock"] . " available.";
+  } else {
+    if (!isset($_SESSION["cart"])) {
+      $_SESSION["cart"] = [];
     }
+
+    $pid = (int) $product["product_id"];
+
+    if (isset($_SESSION["cart"][$pid])) {
+      $newQty = $_SESSION["cart"][$pid]["quantity"] + $qty;
+      if ($newQty > (int) $product["stock"]) {
+        $addToCartError = "You already have " . $_SESSION["cart"][$pid]["quantity"]
+          . " in your cart. Adding " . $qty . " exceeds stock (" . $product["stock"] . ").";
+      } else {
+        $_SESSION["cart"][$pid]["quantity"] = $newQty;
+        $addToCartSuccess = "Cart updated! You now have " . $newQty . " in your cart.";
+      }
+    } else {
+      $_SESSION["cart"][$pid] = [
+        "quantity" => $qty,
+        "price" => (float) $product["price"],
+        "name" => $product["name"],
+        "image" => $product["image"],
+      ];
+      $addToCartSuccess = "Added to cart!";
+    }
+  }
 }
 
-function e($s) {
-    return htmlspecialchars((string) $s, ENT_QUOTES, "UTF-8");
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= e($product["name"]) ?> — InstaKey</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <title><?= h($product["name"]) ?> — InstaKey</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../styles/style.css">
   <link rel="stylesheet" href="../styles/product.css">
 </head>
+
 <body>
-  <?php $activePage = "products"; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
   <div class="breadcrumb">
     <a href="./index.php">Home</a>
     <span>&rsaquo;</span>
-    <a href="./index.php#category-section"><?= e($product["category_name"] ?? "Products") ?></a>
+    <a href="./index.php#category-section"><?= h($product["category_name"] ?? "Products") ?></a>
     <span>&rsaquo;</span>
-    <?= e($product["name"]) ?>
+    <?= h($product["name"]) ?>
   </div>
 
   <section id="product-detail-section">
     <div class="product-detail-grid">
 
       <div class="product-detail-img-wrap">
-        <img src="../images/<?= e($product["image"]) ?>" alt="<?= e($product["name"]) ?>">
+        <img src="../images/<?= h($product["image"]) ?>" alt="<?= h($product["name"]) ?>">
       </div>
 
       <div class="product-detail-info">
 
         <div>
-          <p class="product-detail-category"><?= e($product["category_name"] ?? "") ?></p>
-          <h1 class="product-detail-name"><?= e($product["name"]) ?></h1>
+          <p class="product-detail-category"><?= h($product["category_name"] ?? "") ?></p>
+          <h1 class="product-detail-name"><?= h($product["name"]) ?></h1>
         </div>
 
-        <span class="product-detail-platform"><?= e($product["platform"]) ?></span>
+        <span class="product-detail-platform"><?= h($product["platform"]) ?></span>
 
         <div class="product-detail-price-row">
-          <span class="product-detail-price"><?= e(number_format((float) $product["price"], 2)) ?>$</span>
+          <span class="product-detail-price"><?= h(number_format((float) $product["price"], 2)) ?>$</span>
         </div>
 
         <hr class="product-detail-divider">
@@ -119,35 +127,28 @@ function e($s) {
         </div>
 
         <p class="product-detail-description">
-          <?= e($product["description"]) ?>
+          <?= h($product["description"]) ?>
         </p>
 
         <hr class="product-detail-divider">
 
-        <form id="add-to-cart-form" method="POST" action="product.php?id=<?= (int) $product["product_id"] ?>" onsubmit="return validateQty();">
+        <form id="add-to-cart-form" method="POST" action="product.php?id=<?= (int) $product["product_id"] ?>"
+          onsubmit="return validateQty();">
           <input type="hidden" name="add_to_cart" value="1">
 
           <p class="qty-label">Quantity</p>
           <div class="qty-row">
-            <input type="number" id="qty" name="qty"
-                   min="1"
-                   max="<?= (int) $product["stock"] ?>"
-                   value="1"
-                   required>
-            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+            <input type="number" id="qty" name="qty" min="1" max="<?= (int) $product["stock"] ?>" value="<?= (int) $product["stock"] > 0 ? 1 : 0 ?>" required>
+            <button type="submit" class="add-to-cart-btn" <?= (int) $product["stock"] < 1 ? "disabled" : "" ?>>Add to Cart</button>
           </div>
 
-          <div id="qty-error" style="display:none;">
-            Not enough stock. Please enter a quantity of <?= (int) $product["stock"] ?> or less.
+          <div id="qty-error" style="<?= $addToCartError !== "" ? "display:block;" : "display:none;" ?>">
+            <?= $addToCartError !== "" ? h($addToCartError) : "Not enough stock. Please enter a quantity of " . (int) $product["stock"] . " or less." ?>
           </div>
-
-          <?php if ($addToCartError !== ""): ?>
-            <div id="qty-error" style="display:block;"><?= e($addToCartError) ?></div>
-          <?php endif; ?>
           <?php if ($addToCartSuccess !== ""): ?>
             <div class="cart-success-msg"
-                 style="margin-top:10px;padding:10px 14px;background:#e7f7ec;color:#1b6b35;border-radius:6px;font-weight:600;">
-              <?= e($addToCartSuccess) ?>
+              style="margin-top:10px;padding:10px 14px;background:#e7f7ec;color:#1b6b35;border-radius:6px;font-weight:600;">
+              <?= h($addToCartSuccess) ?>
             </div>
           <?php endif; ?>
         </form>
@@ -178,8 +179,8 @@ function e($s) {
 
     function validateQty() {
       const qtyInput = document.getElementById("qty");
-      const errBox   = document.getElementById("qty-error");
-      const qty      = parseInt(qtyInput.value, 10);
+      const errBox = document.getElementById("qty-error");
+      const qty = parseInt(qtyInput.value, 10);
 
       if (isNaN(qty) || qty < 1) {
         errBox.textContent = "Please enter a valid quantity (1 or more).";
@@ -198,7 +199,8 @@ function e($s) {
 
     document.getElementById("qty").addEventListener("input", validateQty);
   </script>
-  <?php require __DIR__ . "/../shared/footer.php"; ?>
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 
 </body>
+
 </html>

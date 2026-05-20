@@ -1,8 +1,8 @@
 <?php
 
 
-session_start();
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
 if (!isset($_SESSION["cart"])) {
     $_SESSION["cart"] = [];
@@ -62,13 +62,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $userId = isset($_SESSION["user_id"]) ? (int) $_SESSION["user_id"] : null;
 
            
-            $orderId = createOrder($userId, $_SESSION["cart"]);
+            $order = createOrder($userId, $_SESSION["cart"]);
 
-            if ($orderId !== false) {
+            if ($order !== false) {
                
                 $_SESSION["last_order"] = [
-                    "order_id" => $orderId,
-                    "items"    => $_SESSION["cart"],
+                    "order_id" => $order["order_id"],
+                    "items"    => $order["items"],
+                    "total"    => $order["total"],
                     "date"     => date("F j, Y"),
                 ];
                 $_SESSION["cart"] = [];
@@ -79,7 +80,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $decoded = json_decode($_COOKIE["past_purchases"], true);
                     if (is_array($decoded)) $past = $decoded;
                 }
-                foreach ($_SESSION["last_order"]["items"] as $pid => $item) {
+                foreach ($order["items"] as $pid => $item) {
                     $past[] = (int) $pid;
                 }
                
@@ -106,9 +107,6 @@ foreach ($cart as $item) {
     $subtotal  += (float) $item["price"] * (int) $item["quantity"];
 }
 
-function e($s) {
-    return htmlspecialchars((string) $s, ENT_QUOTES, "UTF-8");
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -121,7 +119,8 @@ function e($s) {
   <link rel="stylesheet" href="../styles/checkout.css">
 </head>
 <body>
-  <?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
   <div class="breadcrumb">
     <a href="./index.php">Home</a>
@@ -134,7 +133,7 @@ function e($s) {
                 font-weight:600;
                 background:<?= $flashType === 'success' ? '#e7f7ec' : '#fdeaea' ?>;
                 color:<?= $flashType === 'success' ? '#1b6b35' : '#9b1c1c' ?>;">
-      <?= e($flashMessage) ?>
+      <?= h($flashMessage) ?>
     </div>
   <?php endif; ?>
 
@@ -184,10 +183,10 @@ function e($s) {
                 <tr data-product-id="<?= (int) $pid ?>">
                   <td>
                     <div class="table-product">
-                      <img class="table-img" src="../images/<?= e($item["image"]) ?>" alt="<?= e($item["name"]) ?>">
+                      <img class="table-img" src="../images/<?= h($item["image"]) ?>" alt="<?= h($item["name"]) ?>">
                       <div>
-                        <div class="table-product-name"><?= e($item["name"]) ?></div>
-                        <div class="table-product-meta"><?= e($platform) ?> &mdash; <?= e($category) ?></div>
+                        <div class="table-product-name"><?= h($item["name"]) ?></div>
+                        <div class="table-product-meta"><?= h($platform) ?> &mdash; <?= h($category) ?></div>
                       </div>
                     </div>
                   </td>
@@ -264,7 +263,7 @@ function e($s) {
           <?php else: ?>
             <?php foreach ($cart as $pid => $item): ?>
               <div class="summary-line">
-                <span class="s-label"><?= e($item["name"]) ?> × <?= (int) $item["quantity"] ?></span>
+                <span class="s-label"><?= h($item["name"]) ?> × <?= (int) $item["quantity"] ?></span>
                 <span class="s-value">$<?= number_format((float) $item["price"] * (int) $item["quantity"], 2) ?></span>
               </div>
             <?php endforeach; ?>
@@ -323,7 +322,7 @@ function e($s) {
     </div>
 
   </div>
-  <?php require __DIR__ . "/../shared/footer.php"; ?>
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 
 </body>
 </html>

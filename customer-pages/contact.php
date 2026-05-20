@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,7 +13,8 @@ session_start();
   <link rel="stylesheet" href="../styles/contact.css">
 </head>
 <body>
-  <?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
+<?php include __DIR__ . "/../shared/header.php"; ?>
+<?php include __DIR__ . "/../shared/nav.php"; ?>
 
   <section id="contact-section">
 
@@ -142,7 +144,7 @@ session_start();
       iframe.src = MAP_SRC;
     }
   </script>
-  <?php require __DIR__ . "/../shared/footer.php"; ?>
+<?php include __DIR__ . "/../shared/footer.php"; ?>
 
 </body>
 </html>

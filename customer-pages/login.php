@@ -1,6 +1,6 @@
 <?php
-session_start();
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
+ensureSessionStarted();
 
 if (isset($_SESSION["role"]) && $_SESSION["role"] === "admin") {
     header("Location: ../admin-panel/admin-products.php");
@@ -59,7 +59,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <link rel="stylesheet" href="../styles/admin.css">
 </head>
 <body>
-  <?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
   <main class="admin-login-page">
     <div class="admin-login-card">
       <a href="./index.php" class="admin-login-logo">INSTA <span>KEY</span></a>
@@ -87,6 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
       <div class="admin-back-link">
         <a href="./index.php">&larr; Back to Store</a>
+        <a href="./signUp.php">Create Account &rarr;</a>
       </div>
     </div>
   </main>
@@ -110,6 +110,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       }
     });
   </script>
-  <?php require __DIR__ . "/../shared/footer.php"; ?>
 </body>
 </html>
