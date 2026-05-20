@@ -1,5 +1,5 @@
 <?php
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 ensureSessionStarted();
 ?>
 <!DOCTYPE html>

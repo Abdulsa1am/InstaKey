@@ -1,5 +1,5 @@
 <?php
-require_once "../shared/functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 requireAdmin();
 
 $message = cleanInput($_GET["message"] ?? "");
