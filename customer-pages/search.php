@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../functions.php";
+require_once __DIR__ . "/../shared/functions.php";
 
 // Student 6 - Search page
 // Get keyword from the header search bar
@@ -30,18 +30,7 @@ if ($keyword !== "") {
 </head>
 
 <body>
-
-<header>
-  <a href="./index.php" class="header-logo">INSTA <span>KEY</span></a>
-</header>
-
-<nav>
-  <a href="./index.php">Home</a>
-  <a href="./index.php#category-section">Categories</a>
-  <a href="./index.php#game-keys-products">Products</a>
-  <a href="./index.php#past-purchase-section">Past Purchases</a>
-  <a href="./index.php#footer">Footer</a>
-</nav>
+<?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
 
 <div class="search-box">
   <form method="GET" action="search.php">
@@ -102,6 +91,7 @@ if ($keyword !== "") {
   <?php endif; ?>
 
 </div>
+<?php require __DIR__ . "/../shared/footer.php"; ?>
 
 </body>
 </html>

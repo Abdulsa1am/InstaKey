@@ -217,7 +217,7 @@ $products = $stmt->fetchAll();
 </head>
 <body>
   <header class="admin-topbar">
-    <a href="../index.html" class="admin-brand">INSTA <span>KEY</span></a>
+    <a href="../customer-pages/index.php" class="admin-brand">INSTA <span>KEY</span></a>
 
     <div class="admin-topbar-right">
       <div class="admin-name">Admin: <?= h($_SESSION["name"] ?? "Admin") ?></div>

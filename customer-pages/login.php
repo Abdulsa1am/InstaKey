@@ -8,7 +8,7 @@ if (isset($_SESSION["role"]) && $_SESSION["role"] === "admin") {
 }
 
 if (isset($_SESSION["role"]) && $_SESSION["role"] === "user") {
-    header("Location: ../index.html");
+    header("Location: ./index.php");
     exit;
 }
 
@@ -40,7 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["name"] = $user["name"];
             unset($_SESSION["admin_id"]);
-            header("Location: ../index.html");
+            header("Location: ./index.php");
             exit;
         }
 
@@ -59,9 +59,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   <link rel="stylesheet" href="../styles/admin.css">
 </head>
 <body>
+  <?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
   <main class="admin-login-page">
     <div class="admin-login-card">
-      <a href="../index.html" class="admin-login-logo">INSTA <span>KEY</span></a>
+      <a href="./index.php" class="admin-login-logo">INSTA <span>KEY</span></a>
       <p class="admin-login-subtitle">Login to your account</p>
 
       <?php if ($error !== ""): ?>
@@ -85,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </form>
 
       <div class="admin-back-link">
-        <a href="../index.html">&larr; Back to Store</a>
+        <a href="./index.php">&larr; Back to Store</a>
       </div>
     </div>
   </main>
@@ -109,5 +110,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       }
     });
   </script>
+  <?php require __DIR__ . "/../shared/footer.php"; ?>
 </body>
 </html>

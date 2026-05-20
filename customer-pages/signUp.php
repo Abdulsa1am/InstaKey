@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/../db.php";
+require_once __DIR__ . "/../shared/db.php";
 
 // Student 6 - Signup page
 // Converted from signUp.html to signUp.php
@@ -91,18 +91,7 @@ if (isset($_POST["signup"])) {
 </head>
 
 <body>
-
-<header>
-  <a href="./index.php" class="header-logo">INSTA <span>KEY</span></a>
-</header>
-
-<nav>
-  <a href="./index.php">Home</a>
-  <a href="./index.php#category-section">Categories</a>
-  <a href="./index.php#game-keys-products">Products</a>
-  <a href="./index.php#past-purchase-section">Past Purchases</a>
-  <a href="./index.php#footer">Footer</a>
-</nav>
+<?php $activePage = ""; require __DIR__ . "/../shared/header.php"; require __DIR__ . "/../shared/nav.php"; ?>
 
 <main class="login-page">
 
@@ -164,6 +153,7 @@ if (isset($_POST["signup"])) {
   </section>
 
 </main>
+<?php require __DIR__ . "/../shared/footer.php"; ?>
 
 </body>
 </html>
